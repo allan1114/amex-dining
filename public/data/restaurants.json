@@ -1,7 +1,7 @@
 {
   "sourceUrl": "https://www.americanexpress.com/zh-hk/benefits/diningbenefit/",
   "apiUrl": "https://dining-offers-prod.amex.r53.tuimedia.com/api/country/{region}/merchants?origin=hk",
-  "fetchedAt": "2026-11-08T10:06:14.839055+00:00",
+  "fetchedAt": "2026-11-30T11:37:39.153919+00:00",
   "regions": [
     "AT",
     "AU",
@@ -1670,7 +1670,7 @@
       "nameEn": "French Exit",
       "address": "170 Mary Street",
       "addressEn": "170 Mary Street",
-      "district": "Brisbane",
+      "district": "Queensland",
       "cuisine": "法國菜",
       "website": "https://anyday.com.au/the-french-exit-venue-page",
       "phone": "(07) 3495 1775",
@@ -1723,18 +1723,18 @@
       "nameEn": "Golden Avenue",
       "address": "67 Edward Street",
       "addressEn": "67 Edward Street",
-      "district": "Brisbane",
+      "district": "Queensland",
       "cuisine": "中東菜",
       "website": "https://anyday.com.au/golden-venue-page",
       "phone": "(07) 3473 0006",
-      "googleMapsUrl": "https://www.google.com/maps/search/Golden+Avenue,+67+Edward+Street,+Brisbane/@-27.4708311,153.0296138",
+      "googleMapsUrl": "https://www.google.com/maps/search/Golden+Avenue,+67+Edward+Street,+Queensland/@-27.4708311,153.0296138",
       "isInHotel": false,
       "isNew": false,
       "region": "AU",
       "coordinates": {
         "lat": -27.4708311,
         "lng": 153.0296138,
-        "source": "https://www.google.com/maps/search/Golden+Avenue,+67+Edward+Street,+Brisbane/@-27.4708311,153.0296138",
+        "source": "https://www.google.com/maps/search/Golden+Avenue,+67+Edward+Street,+Queensland/@-27.4708311,153.0296138",
         "precision": "official-map-link"
       }
     },
@@ -2972,8 +2972,8 @@
       "id": "f9db7344-b142-48d4-8258-2b91f64da807",
       "name": "Cassia",
       "nameEn": "Cassia",
-      "address": "90 Federal Street, Auckland CBD",
-      "addressEn": "90 Federal Street, Auckland CBD",
+      "address": "58 Albert Street, Auckland CBD",
+      "addressEn": "58 Albert Street, Auckland CBD",
       "district": "Auckland",
       "cuisine": "印度菜",
       "website": "https://skycityauckland.co.nz/restaurants/cassia/",
@@ -13916,6 +13916,22 @@
       "coordinates": null
     },
     {
+      "id": "de84088a-4bec-4e51-a20a-b5e0533088ed",
+      "name": "Zouzou Rivieira",
+      "nameEn": "Zouzou Rivieira",
+      "address": "Hôtel Palais de la Méditerranée, 13 Promenade des Anglais",
+      "addressEn": "Hôtel Palais de la Méditerranée, 13 Promenade des Anglais",
+      "district": "Nice",
+      "cuisine": "地中海菜式",
+      "website": "https://widget.thefork.com/fr/21a86827-3a14-4592-9322-77ac14af5e36?step=date&utm_source=zouzou-riviera.com",
+      "phone": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Zouzou+Rivieira,+H%C3%B4tel+Palais+de+la+M%C3%A9diterran%C3%A9e%2C+13+Promenade+des+Anglais,+Nice&query_place_id=ChIJwc04wwrQzRIR9uG8URDV1ZI",
+      "isInHotel": true,
+      "isNew": true,
+      "region": "FR",
+      "coordinates": null
+    },
+    {
       "id": "cacf0498-4916-4c4b-9eb0-d4ddef7ed7d5",
       "name": "1811",
       "nameEn": "1811",
@@ -14836,6 +14852,27 @@
       }
     },
     {
+      "id": "da79df74-d538-45f7-a91f-9eda65add390",
+      "name": "FRANK's",
+      "nameEn": "FRANK's",
+      "address": "Ratinger Straße 9",
+      "addressEn": "Ratinger Straße 9",
+      "district": "Düsseldorf",
+      "cuisine": "國際菜式",
+      "website": "https://www.mbassybyfranks.com/de",
+      "phone": "0151-58856043",
+      "googleMapsUrl": "https://www.google.com/maps/search/FRANK%27s,+Ratinger+Stra%C3%9Fe+9,+D%C3%BCsseldorf/@51.2292546,6.7743818",
+      "isInHotel": false,
+      "isNew": false,
+      "region": "DE",
+      "coordinates": {
+        "lat": 51.2292546,
+        "lng": 6.7743818,
+        "source": "https://www.google.com/maps/search/FRANK%27s,+Ratinger+Stra%C3%9Fe+9,+D%C3%BCsseldorf/@51.2292546,6.7743818",
+        "precision": "official-map-link"
+      }
+    },
+    {
       "id": "da48265d-8fe5-4195-ba9b-4b2cb5a60c39",
       "name": "Frankfurter Botschaft",
       "nameEn": "Frankfurter Botschaft",
@@ -15646,27 +15683,6 @@
         "lat": 50.1114523,
         "lng": 8.6834646,
         "source": "https://www.google.com/maps/search/Margarete,+Braubachstra%C3%9Fe+18-22,+Frankfurt+am+Main/@50.1114523,8.6834646",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "da79df74-d538-45f7-a91f-9eda65add390",
-      "name": "Mbassy",
-      "nameEn": "Mbassy",
-      "address": "Ratinger Straße 9",
-      "addressEn": "Ratinger Straße 9",
-      "district": "Düsseldorf",
-      "cuisine": "國際菜式",
-      "website": "https://www.mbassybyfranks.com/de",
-      "phone": "0151-58856043",
-      "googleMapsUrl": "https://www.google.com/maps/search/Mbassy,+Ratinger+Stra%C3%9Fe+9,+D%C3%BCsseldorf/@51.2292546,6.7743818",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "DE",
-      "coordinates": {
-        "lat": 51.2292546,
-        "lng": 6.7743818,
-        "source": "https://www.google.com/maps/search/Mbassy,+Ratinger+Stra%C3%9Fe+9,+D%C3%BCsseldorf/@51.2292546,6.7743818",
         "precision": "official-map-link"
       }
     },
@@ -17920,20 +17936,20 @@
       "id": "3d8e8cf2-2888-4ebb-b34d-7238f84f2c6f",
       "name": "La Torre Del Saracino",
       "nameEn": "La Torre Del Saracino",
-      "address": "Via Torretta 9",
-      "addressEn": "Via Torretta 9",
-      "district": "Vico Equense (NA)",
+      "address": "Piazza della Vittoria 5",
+      "addressEn": "Piazza della Vittoria 5",
+      "district": "Sorrento (NA)",
       "cuisine": "意大利菜",
       "website": "http://www.torredelsaracino.it/prenota.php",
       "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/La+Torre+Del+Saracino,+Via+Torretta+9,+Vico+Equense+%28NA%29/@40.6606117,14.4196366",
+      "googleMapsUrl": "https://www.google.com/maps/search/La+Torre+Del+Saracino,+Piazza+della+Vittoria+5,+Sorrento+%28NA%29/@40.6606117,14.4196366",
       "isInHotel": false,
       "isNew": false,
       "region": "IT",
       "coordinates": {
         "lat": 40.6606117,
         "lng": 14.4196366,
-        "source": "https://www.google.com/maps/search/La+Torre+Del+Saracino,+Via+Torretta+9,+Vico+Equense+%28NA%29/@40.6606117,14.4196366",
+        "source": "https://www.google.com/maps/search/La+Torre+Del+Saracino,+Piazza+della+Vittoria+5,+Sorrento+%28NA%29/@40.6606117,14.4196366",
         "precision": "official-map-link"
       }
     },
