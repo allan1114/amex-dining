@@ -1,0 +1,53 @@
+{
+  "_note": "Gourmet Club restaurants listed on the AMEX page but missing from DiningCity's amexplatsaving2026 data (checked 2026-12-02). Addresses quoted from https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html . Coordinates are building-level, copied from a DiningCity restaurant in the same building (named in coordinates.source). import_diningcity.py adds a row only while the AMEX page still lists `match`, and drops it once DiningCity has it.",
+  "restaurants": [
+    {
+      "id": "gc-penthouse",
+      "match": "Penthouse",
+      "name": "Penthouse",
+      "nameEn": "Penthouse",
+      "address": "九龍尖沙咀彌敦道63號iSquare國際廣場31樓",
+      "district": "尖沙咀",
+      "cuisine": "中菜",
+      "coordinates": {"lat": 22.297025, "lng": 114.1718959, "source": "same building as DiningCity 阿一海景飯店 (iSQUARE 29/F)", "precision": "building"}
+    },
+    {
+      "id": "gc-louise",
+      "match": "Louise",
+      "name": "Louise（主餐廳）",
+      "nameEn": "Louise",
+      "address": "香港中環鴨巴甸街35號元創方地下",
+      "district": "中環",
+      "cuisine": "法國菜",
+      "coordinates": {"lat": 22.2834497, "lng": 114.1517343, "source": "same building as DiningCity La Terrace by Louise (PMQ G/F)", "precision": "building"}
+    },
+    {
+      "id": "gc-sepoy-mess",
+      "match": "Sepoy Mess",
+      "name": "Sepoy Mess",
+      "nameEn": "Sepoy Mess",
+      "address": "九龍尖沙咀柯士甸道西1號ELEMENTS圓方金區演薈廣場頂樓R008號舖",
+      "district": "尖沙咀",
+      "cuisine": "印度菜",
+      "coordinates": {"lat": 22.3049648, "lng": 114.1615918, "source": "same building as DiningCity Joia (ELEMENTS R010)", "precision": "building"}
+    },
+    {
+      "id": "gc-city-duck",
+      "match": "城中鴨子",
+      "name": "城中鴨子",
+      "address": "多間分店，詳情請參閱官方頁面",
+      "district": "",
+      "cuisine": "中菜",
+      "coordinates": null
+    },
+    {
+      "id": "gc-mei-zhong-duck",
+      "match": "美中 ‧ 鴨子",
+      "name": "美中‧鴨子",
+      "address": "多間分店，詳情請參閱官方頁面",
+      "district": "",
+      "cuisine": "中菜",
+      "coordinates": null
+    }
+  ]
+}

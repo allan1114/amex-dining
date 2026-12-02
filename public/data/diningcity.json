@@ -1,6 +1,6 @@
 {
   "sourceUrl": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html",
-  "fetchedAt": "2026-12-02T11:32:20.680653+00:00",
+  "fetchedAt": "2026-12-02T13:45:06.311568+00:00",
   "regions": [
     "HK"
   ],
@@ -5274,6 +5274,106 @@
         "source": "https://partner.diningcity.asia/",
         "precision": "diningcity"
       }
+    },
+    {
+      "id": "gc-penthouse",
+      "name": "Penthouse",
+      "nameEn": "Penthouse",
+      "address": "九龍尖沙咀彌敦道63號iSquare國際廣場31樓",
+      "addressEn": null,
+      "district": "尖沙咀",
+      "cuisine": "中菜",
+      "website": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html",
+      "phone": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Penthouse%20%E4%B9%9D%E9%BE%8D%E5%B0%96%E6%B2%99%E5%92%80%E5%BD%8C%E6%95%A6%E9%81%9363%E8%99%9FiSquare%E5%9C%8B%E9%9A%9B%E5%BB%A3%E5%A0%B431%E6%A8%93",
+      "region": "HK",
+      "promotions": [
+        "gourmet-club"
+      ],
+      "coordinates": {
+        "lat": 22.297025,
+        "lng": 114.1718959,
+        "source": "same building as DiningCity 阿一海景飯店 (iSQUARE 29/F)",
+        "precision": "building"
+      }
+    },
+    {
+      "id": "gc-louise",
+      "name": "Louise（主餐廳）",
+      "nameEn": "Louise",
+      "address": "香港中環鴨巴甸街35號元創方地下",
+      "addressEn": null,
+      "district": "中環",
+      "cuisine": "法國菜",
+      "website": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html",
+      "phone": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Louise%EF%BC%88%E4%B8%BB%E9%A4%90%E5%BB%B3%EF%BC%89%20%E9%A6%99%E6%B8%AF%E4%B8%AD%E7%92%B0%E9%B4%A8%E5%B7%B4%E7%94%B8%E8%A1%9735%E8%99%9F%E5%85%83%E5%89%B5%E6%96%B9%E5%9C%B0%E4%B8%8B",
+      "region": "HK",
+      "promotions": [
+        "gourmet-club"
+      ],
+      "coordinates": {
+        "lat": 22.2834497,
+        "lng": 114.1517343,
+        "source": "same building as DiningCity La Terrace by Louise (PMQ G/F)",
+        "precision": "building"
+      }
+    },
+    {
+      "id": "gc-sepoy-mess",
+      "name": "Sepoy Mess",
+      "nameEn": "Sepoy Mess",
+      "address": "九龍尖沙咀柯士甸道西1號ELEMENTS圓方金區演薈廣場頂樓R008號舖",
+      "addressEn": null,
+      "district": "尖沙咀",
+      "cuisine": "印度菜",
+      "website": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html",
+      "phone": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sepoy%20Mess%20%E4%B9%9D%E9%BE%8D%E5%B0%96%E6%B2%99%E5%92%80%E6%9F%AF%E5%A3%AB%E7%94%B8%E9%81%93%E8%A5%BF1%E8%99%9FELEMENTS%E5%9C%93%E6%96%B9%E9%87%91%E5%8D%80%E6%BC%94%E8%96%88%E5%BB%A3%E5%A0%B4%E9%A0%82%E6%A8%93R008%E8%99%9F%E8%88%96",
+      "region": "HK",
+      "promotions": [
+        "gourmet-club"
+      ],
+      "coordinates": {
+        "lat": 22.3049648,
+        "lng": 114.1615918,
+        "source": "same building as DiningCity Joia (ELEMENTS R010)",
+        "precision": "building"
+      }
+    },
+    {
+      "id": "gc-city-duck",
+      "name": "城中鴨子",
+      "nameEn": null,
+      "address": "多間分店，詳情請參閱官方頁面",
+      "addressEn": null,
+      "district": "",
+      "cuisine": "中菜",
+      "website": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html",
+      "phone": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9F%8E%E4%B8%AD%E9%B4%A8%E5%AD%90%20%E5%A4%9A%E9%96%93%E5%88%86%E5%BA%97%EF%BC%8C%E8%A9%B3%E6%83%85%E8%AB%8B%E5%8F%83%E9%96%B1%E5%AE%98%E6%96%B9%E9%A0%81%E9%9D%A2",
+      "region": "HK",
+      "promotions": [
+        "gourmet-club"
+      ],
+      "coordinates": null
+    },
+    {
+      "id": "gc-mei-zhong-duck",
+      "name": "美中‧鴨子",
+      "nameEn": null,
+      "address": "多間分店，詳情請參閱官方頁面",
+      "addressEn": null,
+      "district": "",
+      "cuisine": "中菜",
+      "website": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html",
+      "phone": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E7%BE%8E%E4%B8%AD%E2%80%A7%E9%B4%A8%E5%AD%90%20%E5%A4%9A%E9%96%93%E5%88%86%E5%BA%97%EF%BC%8C%E8%A9%B3%E6%83%85%E8%AB%8B%E5%8F%83%E9%96%B1%E5%AE%98%E6%96%B9%E9%A0%81%E9%9D%A2",
+      "region": "HK",
+      "promotions": [
+        "gourmet-club"
+      ],
+      "coordinates": null
     }
   ]
 }
