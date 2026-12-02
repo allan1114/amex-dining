@@ -1068,3 +1068,41 @@ footer > a {
 .offer-chips .chip-star {
   color: #8a5d06;
 }
+
+/* Share starred list */
+.share-list {
+  height: 44px;
+  font-size: 12px;
+  padding: 0 14px;
+}
+.share-list:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.share-msg {
+  color: #8a5d06;
+  font-weight: 600;
+}
+.shared-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 18px;
+  margin: 0 0 14px;
+  background: #fbf3df;
+  border: 1px solid #ead7a6;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #5c4205;
+}
+.shared-banner span {
+  flex: 1 1 260px;
+  font-weight: 600;
+}
+.shared-banner button {
+  height: 40px;
+  padding: 0 14px;
+  font-size: 12px;
+  width: auto;
+}
