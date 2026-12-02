@@ -1,6 +1,6 @@
 {
   "sourceUrl": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html",
-  "fetchedAt": "2026-12-02T11:05:06.555209+00:00",
+  "fetchedAt": "2026-12-02T11:32:20.680653+00:00",
   "regions": [
     "HK"
   ],
@@ -3539,12 +3539,7 @@
       "promotions": [
         "featured"
       ],
-      "coordinates": {
-        "lat": 22.3203648,
-        "lng": 114.169773,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205180863",
@@ -3669,12 +3664,7 @@
       "promotions": [
         "featured"
       ],
-      "coordinates": {
-        "lat": 22.3203648,
-        "lng": 114.169773,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205194289",
@@ -3847,12 +3837,7 @@
       "promotions": [
         "featured"
       ],
-      "coordinates": {
-        "lat": 22.3203648,
-        "lng": 114.169773,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205196861",
@@ -4067,12 +4052,7 @@
       "promotions": [
         "featured"
       ],
-      "coordinates": {
-        "lat": 22.3203648,
-        "lng": 114.169773,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205196871",
@@ -4089,12 +4069,7 @@
       "promotions": [
         "featured"
       ],
-      "coordinates": {
-        "lat": 22.3203648,
-        "lng": 114.169773,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205190283",
@@ -4177,12 +4152,7 @@
       "promotions": [
         "featured"
       ],
-      "coordinates": {
-        "lat": 22.3203648,
-        "lng": 114.169773,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205196019",
@@ -4199,12 +4169,7 @@
       "promotions": [
         "featured"
       ],
-      "coordinates": {
-        "lat": 22.3203648,
-        "lng": 114.169773,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205196163",
@@ -4568,12 +4533,7 @@
       "promotions": [
         "gourmet-club"
       ],
-      "coordinates": {
-        "lat": 22.3193039,
-        "lng": 114.1693611,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205194243",
@@ -4590,12 +4550,7 @@
       "promotions": [
         "gourmet-club"
       ],
-      "coordinates": {
-        "lat": 22.3193039,
-        "lng": 114.1693611,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-2050307",
@@ -4805,12 +4760,7 @@
       "promotions": [
         "gourmet-club"
       ],
-      "coordinates": {
-        "lat": 22.3193039,
-        "lng": 114.1693611,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205194237",
@@ -4827,12 +4777,7 @@
       "promotions": [
         "gourmet-club"
       ],
-      "coordinates": {
-        "lat": 22.3193039,
-        "lng": 114.1693611,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205194285",
@@ -4915,12 +4860,7 @@
       "promotions": [
         "gourmet-club"
       ],
-      "coordinates": {
-        "lat": 22.3193039,
-        "lng": 114.1693611,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205182133",
@@ -5003,12 +4943,7 @@
       "promotions": [
         "gourmet-club"
       ],
-      "coordinates": {
-        "lat": 22.3193039,
-        "lng": 114.1693611,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
+      "coordinates": null
     },
     {
       "id": "dc-205176964",

@@ -22,6 +22,10 @@ class DiningCityTests(unittest.TestCase):
     def test_out_of_hk_coordinates_dropped(self):
         self.assertIsNone(mod.normalize('amexdining2026', [api_row(1, lat=31.2, lng=121.4)], [])[0]['coordinates'])
 
+    def test_chain_placeholder_address_has_no_pin(self):
+        row = api_row(1); row['restaurant']['address'] = '詳情請參閱餐廳分店地址'
+        self.assertIsNone(mod.normalize('amexdining2026', [row], [])[0]['coordinates'])
+
     def test_same_restaurant_in_two_programmes_merges(self):
         a = mod.normalize('amexdining2026', [api_row(1)], []); b = mod.normalize('amexplatsaving2026', [api_row(1)], [])
         merged = mod.merge([a, b])

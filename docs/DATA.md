@@ -43,9 +43,14 @@ npm run build
 
 ## 鼎食聚（DiningCity）餐廳（diningcity.json）
 - AMEX 頁面連去 `partner.diningcity.asia`（`program=amexdining2026` 精選／全年餐饗；`program=amexplatsaving2026` Gourmet Club 饗味日常，白金卡）。該網站本身呼叫公開 JSON：`https://partnerapi.diningcity.asia/{program}/regions/28/restaurants?page=N`（`total_pages` header 分頁，`lang: zh-HK`／`en` header 取中英文）。
-- `scripts/import_diningcity.py` 轉成與 restaurants.json 相同格式，加 `promotions`：`featured`（標籤「精選優惠」）、`year-round`（「全年優惠」）、`gourmet-club`；原有名單一律為 `dining-benefit`。座標用 DiningCity 提供的 lat/lng（`precision: diningcity`），超出香港範圍即留 null。電話 `00000000`（分店多）會清空。
-- 前端合併兩個檔案：香港餐廳中英文名稱相同時只顯示一個標記，並列出所有優惠計劃。diningcity.json 載入失敗時，原有名單照常顯示。
+- `scripts/import_diningcity.py` 轉成與 restaurants.json 相同格式，加 `promotions`：`featured`（標籤「精選優惠」）、`year-round`（「全年優惠」）、`gourmet-club`；原有名單一律為 `dining-benefit`，即白金卡「環球餐饗禮遇」（官方優惠頁 global-dining-credit；diningbenefit 只是其參與餐廳名單）。座標用 DiningCity 提供的 lat/lng（`precision: diningcity`），超出香港範圍即留 null。電話 `00000000`（分店多）會清空。
+- 連鎖店地址為「詳情請參閱餐廳分店地址」時，DiningCity 給的是佔位座標（多間疊在旺角同一點），一律不定位，只在名單顯示。
+- 前端合併兩個檔案：同一間香港餐廳（中英文名去標點後相同；或一個名包含另一個，例如「夏宮」與「夏宮 - 港島香格里拉」，而且兩點相距 150 米內）只顯示一個標記，並列出所有優惠計劃。diningcity.json 載入失敗時，原有名單照常顯示。
 - 安全閥：任一計劃少於 10 間或總數跌超過一半即報錯不寫檔；與優惠同一個每日 workflow 執行。
+
+## 已知來源差異（2026-12-02 核對）
+- AMEX Gourmet Club 頁列出 56 間，DiningCity 亦 56 間，但名單不完全一樣：城中鴨子、美中‧鴨子、Penthouse、Louise（主餐廳）、Sepoy Mess 只見於 AMEX 頁；Shahrazad 只見於 DiningCity。兩邊都是官方來源，本網站照 DiningCity 資料顯示。
+- 優惠「新加坡旅遊禮遇」及「香港港安醫院–司徒拔道」官方頁沒有優惠期，網站顯示「優惠期見官網」。
 
 ## 限制
 資料只代表快照，餐廳可能搬遷、暫停營業或退出計劃。用餐／付款前應再次查看 AMEX 及餐廳官方資訊。酒店餐廳需直接於餐廳付款，不能掛帳房間，詳見官方條款。地圖圖磚依賴外部供應商及其使用條款；網絡失敗時仍可使用清單和外部地圖連結。
