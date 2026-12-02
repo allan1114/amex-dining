@@ -332,6 +332,13 @@ test("stars shortlist restaurants and offers and survive a reload", async ({ pag
   await page.getByRole("button", { name: /只看已加星/ }).click();
   await expect(page.locator(".restaurant-button")).toHaveCount(1);
   await expect(page.locator(".list-panel .restaurant-name")).toHaveText(second);
+  // An overseas star is still shown: 只看已加星 switches the scope to 全部.
+  await page.getByRole("button", { name: /只看已加星/ }).click();
+  await page.getByLabel("本地或海外").selectOption("overseas");
+  await page.locator(".list-panel li").first().getByRole("button", { name: "加星" }).click();
+  await page.getByRole("button", { name: /只看已加星/ }).click();
+  await expect(page.locator(".restaurant-button")).toHaveCount(2);
+  await page.locator(".list-panel li").nth(1).getByRole("button", { name: "取消星星" }).click();
   const offer = page.locator("#offers .offer-grid li").first();
   await offer.getByRole("button", { name: "加星" }).click();
   await page.reload();
@@ -341,4 +348,33 @@ test("stars shortlist restaurants and offers and survive a reload", async ({ pag
   await expect(page.locator("#offers .offer-grid li")).toHaveCount(1);
   await page.locator("#offers .offer-grid li").getByRole("button", { name: "取消星星" }).click();
   await expect(page.locator("#offers .offers-empty")).toContainText("未有加星的優惠");
+});
+
+test("share link carries the starred list to another browser", async ({ page, browser }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile", "clipboard permissions are desktop-only in Playwright; logic is the same");
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await withoutDiningCity(page);
+  await page.goto("/");
+  const share = page.getByRole("button", { name: /分享星星清單/ });
+  await expect(share).toBeDisabled();
+  const rows = page.locator(".list-panel li");
+  const names = [await rows.nth(0).locator(".restaurant-name").innerText(), await rows.nth(3).locator(".restaurant-name").innerText()];
+  await rows.nth(0).getByRole("button", { name: "加星" }).click();
+  await rows.nth(3).getByRole("button", { name: "加星" }).click();
+  await page.locator("#offers .offer-grid li").first().getByRole("button", { name: "加星" }).click();
+  await share.click();
+  await expect(page.getByText("已複製連結")).toBeVisible();
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  expect(url).toContain("#share=r:");
+
+  // A friend: fresh browser context, so no stars of their own.
+  const friend = await (await browser.newContext()).newPage();
+  await withoutDiningCity(friend);
+  await friend.goto(url);
+  await expect(friend.getByRole("status").filter({ hasText: "朋友分享咗 2 間餐廳、1 個優惠俾你" })).toBeVisible();
+  await friend.getByRole("button", { name: "加入我的星星並查看" }).click();
+  await expect(friend.locator(".list-panel .restaurant-name")).toHaveText(names);
+  expect(new URL(friend.url()).hash).toBe("");
+  await friend.locator("#offers").getByRole("button", { name: /已加星 \(1\)/ }).click();
+  await expect(friend.locator("#offers .offer-grid li")).toHaveCount(1);
 });

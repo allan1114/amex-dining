@@ -30,7 +30,7 @@ import "leaflet/dist/leaflet.css";
 import "./style.css";
 import { ClusteredPins } from "./ClusteredPins";
 import { Offers } from "./Offers";
-import { StarButton, useStarred, type Starred } from "./starred";
+import { StarButton, parseShare, shareUrl, useStarred, type Starred } from "./starred";
 import {
   EMPTY_FILTERS,
   filterRestaurants,
@@ -101,6 +101,11 @@ const copy = {
     promotion: "優惠計劃",
     allPromotions: "所有優惠計劃",
     starOnly: "只看已加星",
+    share: "分享星星清單",
+    copied: "已複製連結，可以貼落 WhatsApp／訊息",
+    sharedTitle: (r: number, o: number) => `朋友分享咗 ${r} 間餐廳、${o} 個優惠俾你`,
+    sharedAccept: "加入我的星星並查看",
+    sharedIgnore: "略過",
     star: "加星",
     unstar: "取消星星",
     noStarred: "未有加星的餐廳",
@@ -186,6 +191,11 @@ const copy = {
     promotion: "Promotion",
     allPromotions: "All promotions",
     starOnly: "Starred only",
+    share: "Share starred list",
+    copied: "Link copied — paste it into WhatsApp or a message",
+    sharedTitle: (r: number, o: number) => `A friend shared ${r} restaurants and ${o} offers with you`,
+    sharedAccept: "Add to my stars and view",
+    sharedIgnore: "Dismiss",
     star: "Star",
     unstar: "Unstar",
     noStarred: "No starred restaurants yet",
@@ -429,6 +439,36 @@ function App() {
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
   const stars = useStarred();
   const [starOnly, setStarOnly] = useState(false);
+  const [incoming, setIncoming] = useState(() => parseShare(location.hash));
+  const [shareMsg, setShareMsg] = useState("");
+  function closeShared(accept: boolean) {
+    if (accept) {
+      stars.addAll(incoming);
+      showStarred(true);
+    }
+    setIncoming([]);
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  // Starred restaurants can be overseas, so the shortlist view always spans every region.
+  function showStarred(on: boolean) {
+    setStarOnly(on);
+    if (on) setFilters({ ...EMPTY_FILTERS, scope: "all" });
+    setSelected(null);
+  }
+  async function shareList() {
+    const url = shareUrl(stars.starred, location.href);
+    try {
+      if (navigator.share) return await navigator.share({ title: t.brand, url });
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return; // user closed the share sheet
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareMsg(t.copied);
+    } catch {
+      window.prompt(t.share, url); // ponytail: last-resort manual copy when clipboard is blocked
+    }
+  }
   const presentRegions = useMemo(
     () => availableRegions(data?.restaurants ?? []),
     [data],
@@ -561,6 +601,21 @@ function App() {
           </section>
         ) : (
           <>
+            {incoming.length > 0 && (
+              <div className="shared-banner" role="status">
+                <span>
+                  ★{" "}
+                  {t.sharedTitle(
+                    incoming.filter((k) => k.startsWith("r:")).length,
+                    incoming.filter((k) => k.startsWith("o:")).length,
+                  )}
+                </span>
+                <button className="clear-filters" onClick={() => closeShared(true)}>
+                  {t.sharedAccept}
+                </button>
+                <button onClick={() => closeShared(false)}>{t.sharedIgnore}</button>
+              </div>
+            )}
             <div className="collection-bar">
               <div>
                 <h2>{t.explore}</h2>
@@ -698,12 +753,17 @@ function App() {
                 type="button"
                 className="star-filter"
                 aria-pressed={starOnly}
-                onClick={() => {
-                  setStarOnly(!starOnly);
-                  setSelected(null);
-                }}
+                onClick={() => showStarred(!starOnly)}
               >
                 ★ {t.starOnly} ({starCount})
+              </button>
+              <button
+                type="button"
+                className="share-list"
+                disabled={stars.starred.size === 0}
+                onClick={shareList}
+              >
+                ↗ {t.share}
               </button>
               <button
                 className="clear-filters"
@@ -725,6 +785,7 @@ function App() {
                 aria-live="polite"
                 aria-atomic="true"
               >
+                {shareMsg && <span className="share-msg">{shareMsg} · </span>}
                 {t.found} {visible.length} {t.restaurants} · {t.mapShows}{" "}
                 {mapped.length}
                 {visible.length > mapped.length ? ` · ${t.viewDetails}` : ""}
