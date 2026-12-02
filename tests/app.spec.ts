@@ -280,3 +280,18 @@ test("language button switches the interface and remembers the choice", async ({
   await expect(page.getByRole("heading", { name: "探索餐廳" })).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-HK");
 });
+
+test('offers section lists live offers and filters by category', async ({ page }) => {
+  await page.goto('/');
+  const offers = page.locator('#offers');
+  await expect(offers.getByRole('heading', { name: '美國運通卡優惠' })).toBeVisible();
+  const cards = offers.locator('.offer-grid li');
+  await expect(cards.first()).toBeVisible();
+  const total = await cards.count();
+  await offers.getByRole('button', { name: '購物' }).click();
+  const shopping = await cards.count();
+  expect(shopping).toBeGreaterThan(0);
+  expect(shopping).toBeLessThan(total);
+  await offers.getByRole('searchbox').fill('zzzz-no-match');
+  await expect(offers.getByText('找不到符合條件的優惠')).toBeVisible();
+});

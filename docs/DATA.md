@@ -34,5 +34,12 @@ npm run build
 
 `geocode_candidates.py` 是研究輔助工具，抓取結果存檔供審閱，不能自動發佈第一個候選。不要在未重新核對下刷新候選後直接使用舊索引。網站正常運行只讀版本控制內 JSON，不需要瀏覽器跨域呼叫 AMEX，不需要伺服器 API key。
 
+## 美國運通卡優惠（offers.json）
+- 來源：[所有合資格美國運通卡](https://www.americanexpress.com/zh-hk/benefits/offers/all-eligible-american-express-cards/) 及 [香港餐饗優惠](https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html)。優惠卡片在靜態 HTML 中（AEM `<section>` → `<h4>` 標題、`<p>` 內容、`a.btncomp` 連結），類別取自前面最近的類別標題。
+- `scripts/import_offers.py`（只用 Python 標準庫）逐一讀取詳情頁的「優惠期」取得 `validFrom`／`validTo`，每頁之間停 0.5 秒。缺年份的完結日沿用開始日年份；找不到日期就留 null，網站顯示「優惠期見官網」。
+- 安全閥：解析少於 20 項或過半詳情頁失敗會直接報錯、不寫檔；`.github/workflows/refresh-offers.yml` 每日 06:43 HKT 執行，數目跌超過 50% 改開 draft PR；只有 `fetchedAt` 改變不會 commit。
+- 不複製 AMEX 圖片。精選餐饗／全年餐饗參與餐廳名單在鼎食聚（DiningCity）JS 頁面，未有抓取，只保留官方連結；中國內地餐饗 PDF 同樣只連結。
+- 手動更新：`python3 scripts/import_offers.py && python3 scripts/test_offers.py`
+
 ## 限制
 資料只代表快照，餐廳可能搬遷、暫停營業或退出計劃。用餐／付款前應再次查看 AMEX 及餐廳官方資訊。酒店餐廳需直接於餐廳付款，不能掛帳房間，詳見官方條款。地圖圖磚依賴外部供應商及其使用條款；網絡失敗時仍可使用清單和外部地圖連結。

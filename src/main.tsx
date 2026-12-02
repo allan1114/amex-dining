@@ -24,6 +24,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import "./style.css";
 import { ClusteredPins } from "./ClusteredPins";
+import { Offers } from "./Offers";
 import {
   EMPTY_FILTERS,
   filterRestaurants,
@@ -457,6 +458,9 @@ function App() {
           <span className="brand-en">THE DINING ATLAS</span>
         </a>
         <div className="header-actions">
+          <a href="#offers" className="source-link">
+            {language === "zh" ? "優惠" : "Offers"}
+          </a>
           <External href={AMEX_URL} className="source-link">
             {t.source}
           </External>
@@ -808,6 +812,7 @@ function App() {
             )}
           </>
         )}
+        <Offers language={language} />
         <footer>
           <div>
             <strong>{t.footerTitle}</strong>

@@ -1,0 +1,801 @@
+{
+  "sourceUrls": [
+    "https://www.americanexpress.com/zh-hk/benefits/offers/all-eligible-american-express-cards/",
+    "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html"
+  ],
+  "fetchedAt": "2026-12-02T10:48:45.255641+00:00",
+  "offers": [
+    {
+      "id": "dining-harbour-plaza-eight-degrees-cafe",
+      "category": "飲食",
+      "title": "8度海逸酒店 - 8度餐廳",
+      "summary": "惠顧自選食品及飲品，下午茶套餐及自助餐可享折扣優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/harbour-plaza-eight-degrees-cafe/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-hotel-madera-hong-kong",
+      "category": "飲食",
+      "title": "木的地酒店 - Horizonte Lounge",
+      "summary": "自選食品及飲品9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hotel-madera-hong-kong/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-hong-kong-gold-coast-hotel",
+      "category": "飲食",
+      "title": "香港黃金海岸酒店 - 聆渢咖啡廳",
+      "summary": "惠顧自選餐牌食品及所有自助餐即享優惠折扣。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hong-kong-gold-coast-hotel/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-hong-kong-gold-coast-hotel-yue",
+      "category": "飲食",
+      "title": "香港黃金海岸酒店 - 粵",
+      "summary": "惠顧自選餐牌食品可享85折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hong-kong-gold-coast-hotel-yue/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-nina-hotel-island-south-i-o-n",
+      "category": "飲食",
+      "title": "南灣如心酒店 - I-O-N",
+      "summary": "午餐及晚餐自助餐9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/nina-hotel-island-south-i-o-n/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-harbour-plaza-eight-degrees-the-pool-bar",
+      "category": "飲食",
+      "title": "8度海逸酒店 - 池畔廊及花園茶座",
+      "summary": "惠顧自選食品及飲品可享85折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/harbour-plaza-eight-degrees-the-pool-bar/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-safe-bubbles-and-malt",
+      "category": "飲食",
+      "title": "Safe Bubbles & Malt",
+      "summary": "自選飲品可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/safe-bubbles-and-malt/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-gateway-hotel",
+      "category": "飲食",
+      "title": "港威酒店 - Three on Canton",
+      "summary": "自助午餐、自助晚餐及周末下午茶自助餐85折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/gateway-hotel/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-royal-plaza-hotel-lion-rock",
+      "category": "飲食",
+      "title": "帝京酒店 - 帝京軒「獅房菜」",
+      "summary": "午市套餐及晚市套餐9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/royal-plaza-hotel-lion-rock/",
+      "validFrom": "2026-05-05",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-lighthouse-cafe",
+      "category": "飲食",
+      "title": "星耀廳 - 香港富麗敦海洋公園酒店",
+      "summary": "半自助午餐、自助午餐、自助晚餐優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/lighthouse-cafe/",
+      "validFrom": "2026-01-09",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-lighthouse-lounge",
+      "category": "飲食",
+      "title": "星耀廊 - 香港富麗敦海洋公園酒店",
+      "summary": "雙人下午茶或單點菜單優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/lighthouse-lounge/",
+      "validFrom": "2026-01-09",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-nina-hotel-tsuen-wan-west-cafe-circles",
+      "category": "飲食",
+      "title": "荃灣西如心酒店 - Café Circles",
+      "summary": "午餐及晚餐自助餐9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/nina-hotel-tsuen-wan-west-cafe-circles/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-nina-hotel-causeway-bay-ah-yung",
+      "category": "飲食",
+      "title": "銅鑼灣如心酒店 - 阿翁小館",
+      "summary": "午餐及晚餐自助餐9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/nina-hotel-causeway-bay-ah-yung/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-nina-hotel-tsuen-wan-west-ru-chinese",
+      "category": "飲食",
+      "title": "荃灣西如心酒店 - 如",
+      "summary": "午餐及晚餐自助餐9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/nina-hotel-tsuen-wan-west-ru-chinese/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-nina-hotel-kowloon-east-i-o-n",
+      "category": "飲食",
+      "title": "九龍東如心酒店 - I-O-N",
+      "summary": "午餐及晚餐自助餐9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/nina-hotel-kowloon-east-i-o-n/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-harbour-plaza-eight-degrees-cafe-corner",
+      "category": "飲食",
+      "title": "8度海逸酒店 - 咖啡閣",
+      "summary": "購買原個蛋糕可享85折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/harbour-plaza-eight-degrees-cafe-corner/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-kappo-ro-ann",
+      "category": "飲食",
+      "title": "割烹櫓杏",
+      "summary": "晚市惠顧任何食品、飲品及會席料理滿額可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/kappo-ro-ann/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-royal-pacific-hotel",
+      "category": "飲食",
+      "title": "皇家太平洋酒店 - 堤岸酒吧及餐廳",
+      "summary": "自選餐牌食品85折優惠，半自助午餐、半自助晚餐及晚膳套餐9折優惠，以優惠價HK$228(每位)享用下午茶套餐。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/royal-pacific-hotel/",
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31"
+    },
+    {
+      "id": "dining-marco-polo-hongkong-hotel",
+      "category": "飲食",
+      "title": "馬哥孛羅香港酒店 - 馬哥孛羅咖啡廳",
+      "summary": "惠顧自助午餐、自助晚餐及周末下午茶自助餐85折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/marco-polo-hongkong-hotel/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-royal-plaza-hotel-di-king-heen",
+      "category": "飲食",
+      "title": "帝京酒店 - 帝京軒",
+      "summary": "午市及晚市自主餐牌食品9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/royal-plaza-hotel-di-king-heen/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-jade",
+      "category": "飲食",
+      "title": "玉 - 香港富麗敦海洋公園酒店",
+      "summary": "單點菜單可享原價 8 折優惠及使用私人宴會廳房可享免開瓶費",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/jade/",
+      "validFrom": "2026-01-09",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-marco-polo-hong-kong-hotel",
+      "category": "飲食",
+      "title": "馬哥孛羅香港酒店 - 大堂酒廊",
+      "summary": "食品及飲品餐牌85折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/marco-polo-hong-kong-hotel/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "dining-agnes-b-cafe",
+      "category": "飲食",
+      "title": "agnès b. CAFÉ",
+      "summary": "午餐及晚餐自助餐9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/agnes-b-cafe/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-chow-tai-fook",
+      "category": "購物",
+      "title": "周大福",
+      "summary": "選購一口價珠寶鑲嵌類首飾、K金、PT950鉑金及定價足金工藝精品類貨品，可享95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/chow-tai-fook/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-gift-flowers-hk",
+      "category": "購物",
+      "title": "Gift Flowers HK",
+      "summary": "購買任何貨品可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/gift-flowers-hk/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-ying-kee-tea-house",
+      "category": "購物",
+      "title": "英記茶莊",
+      "summary": "單一交易選購正價貨品滿HK$700或以上，可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/ying-kee-tea-house/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "lifestyle-musee-medical-beauty-centre",
+      "category": "購物",
+      "title": "繆思醫學美容中心",
+      "summary": "正價貨品9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/musee-medical-beauty-centre/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-noahs-ark-hong-kong",
+      "category": "購物",
+      "title": "香港挪亞方舟",
+      "summary": "入場門票9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/noahs-ark-hong-kong/",
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31"
+    },
+    {
+      "id": "shopping-nail-lian",
+      "category": "購物",
+      "title": "NAILlian",
+      "summary": "以優惠價首次體驗可卸式啫喱指甲服務(2色)及法國急救注水手膜。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/nail-lian/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-eu-yan-sang",
+      "category": "購物",
+      "title": "余仁生",
+      "summary": "正價貨品92折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/eu-yan-sang/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-i-a-salon",
+      "category": "購物",
+      "title": "I.A SALON",
+      "summary": "以優惠價體驗剪髮，美甲及護理服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/i-a-salon/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-ii-hair-and-nail",
+      "category": "購物",
+      "title": "ii hair & nail",
+      "summary": "以優惠價體驗剪髮，美甲及護理服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/ii-hair-and-nail/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-il-colpo-tst",
+      "category": "購物",
+      "title": "IL COLPO TST",
+      "summary": "以優惠價體驗剪髮服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/il-colpo-tst/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-bonluxe-asia-ltd",
+      "category": "購物",
+      "title": "Bonluxe (Asia) Ltd.",
+      "summary": "首次選購正價貨品可享優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/bonluxe-asia-ltd/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-il-colpo-pacific-place",
+      "category": "購物",
+      "title": "IL COLPO Pacific Place",
+      "summary": "以優惠價體驗剪髮，美甲及護理服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/il-colpo-pacific-place/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-skinclinic-by-il-colpo",
+      "category": "購物",
+      "title": "SkinClinic by Il Colpo",
+      "summary": "以優惠價體驗療程及護理服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/skinclinic-by-il-colpo/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-gift-hampers-hk",
+      "category": "購物",
+      "title": "Gift Hampers HK",
+      "summary": "購買任何貨品可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/gift-hampers-hk/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-manks-ltd",
+      "category": "購物",
+      "title": "MANKS",
+      "summary": "選購貨品可享優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/manks-ltd/",
+      "validFrom": "2026-02-16",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-pricerite",
+      "category": "購物",
+      "title": "Pricerite實惠",
+      "summary": "於門市及網上商店購物滿額可享95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/pricerite/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-liquid-gold",
+      "category": "購物",
+      "title": "至醇酒庫",
+      "summary": "購買指定正價餐酒、清酒及果實酒可享95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/liquid-gold/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-nail-nail",
+      "category": "購物",
+      "title": "NAIL NAIL",
+      "summary": "以優惠價首次體驗可卸式啫喱指甲服務及Clap香薰滋潤手部護理。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/nail-nail/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-serta",
+      "category": "購物",
+      "title": "Serta",
+      "summary": "購買任何紐西蘭床褥，枕頭可升級為「智享乳膠枕」一個（價值 HK$1,427 ） 。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/serta/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-veeko",
+      "category": "購物",
+      "title": "Veeko",
+      "summary": "正價貨品85折優惠及減價貨品額外可享95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/veeko/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-wanko",
+      "category": "購物",
+      "title": "Wanko",
+      "summary": "正價貨品85折優惠及減價貨品額外可享95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/wanko/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-hh-hair-nail",
+      "category": "購物",
+      "title": "HH hair.nail",
+      "summary": "以優惠價體驗剪髮，美甲及護理服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/hh-hair-nail/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-lukfook-jewellery",
+      "category": "購物",
+      "title": "六福珠寶",
+      "summary": "購買指定首飾可享92折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/lukfook-jewellery/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-gift-something",
+      "category": "購物",
+      "title": "Gift Something",
+      "summary": "購買任何貨品可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/gift-something/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "lifestyle-musee-platinum-tokyo",
+      "category": "購物",
+      "title": "繆思脫毛專門店",
+      "summary": "正價貨品9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/musee-platinum-tokyo/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-cmk-electrical-store",
+      "category": "購物",
+      "title": "Festival Walk",
+      "summary": "惠顧單一件正價貨品滿HK2,000或以上，可享HK$200即時折扣優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/cmk-electrical-store/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-sincere-department-store",
+      "category": "購物",
+      "title": "先施百貨",
+      "summary": "選購正價貨品可享優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/sincere-department-store/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-colourmix",
+      "category": "購物",
+      "title": "Colourmix",
+      "summary": "正價貨品85折優惠及減價貨品額外可享95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/colourmix/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-bee-cheng-hiang",
+      "category": "購物",
+      "title": "BEE CHENG HIANG 美珍香",
+      "summary": "選購正價貨品可享95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/bee-cheng-hiang/",
+      "validFrom": "2026-02-16",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-il-colpo-central",
+      "category": "購物",
+      "title": "IL COLPO Central",
+      "summary": "以優惠價體驗剪髮，美甲及護理服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/il-colpo-central/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-m-i-salon",
+      "category": "購物",
+      "title": "M.i Salon",
+      "summary": "以優惠價體驗剪髮，美甲及護理服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/m-i-salon/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-sk-ii",
+      "category": "購物",
+      "title": "SK-II",
+      "summary": "購買SK-II產品即可獲得SK-II臉部護理或手部按摩",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/sk-ii/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-it",
+      "category": "購物",
+      "title": "I.T",
+      "summary": "高達88折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/it/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-fortress",
+      "category": "購物",
+      "title": "Fortress 豐澤",
+      "summary": "購買指定單一正價貨品滿額即享折扣優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/fortress/",
+      "validFrom": "2026-07-06",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-american-express-travel-online",
+      "category": "旅遊",
+      "title": "美國運通旅遊",
+      "summary": "美國運通積分優惠兌換率。",
+      "url": "https://www.americanexpress.com/hk/ch/benefits/shopping/offers/travel/american-express-travel-online.html",
+      "validFrom": "2025-04-15",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-hotels-com",
+      "category": "旅遊",
+      "title": "Hotels.com",
+      "summary": "高達92折優惠。",
+      "url": "https://www.americanexpress.com/hk/ch/benefits/shopping/offers/travel/hotels-com.html",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-madera-residences",
+      "category": "旅遊",
+      "title": "木的地．R",
+      "summary": "月租服務式住宿9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/travel/madera-residences/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-agoda",
+      "category": "旅遊",
+      "title": "Agoda",
+      "summary": "93折優惠。",
+      "url": "https://www.americanexpress.com/hk/ch/benefits/shopping/offers/travel/agoda.html",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-royal-pacific-hotel-hong-kong",
+      "category": "旅遊",
+      "title": "皇家太平洋酒店",
+      "summary": "住宿9折優惠或免費早餐。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/travel/royal-pacific-hotel-hong-kong/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-hotel-madera-hong-kong",
+      "category": "旅遊",
+      "title": "木的地酒店",
+      "summary": "透過以優惠碼「AMEXWINE」直接與酒店預訂客房，可獲贈指定紅酒1支(價值HK$300)。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/travel/hotel-madera-hong-kong/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "go-amex-exploresg",
+      "category": "旅遊",
+      "title": "新加坡旅遊禮遇",
+      "summary": "探索精彩優惠。 (網站僅提供英文版本)",
+      "url": "https://go.amex/exploresg/",
+      "validFrom": null,
+      "validTo": null
+    },
+    {
+      "id": "travel-starlux-airlines",
+      "category": "旅遊",
+      "title": "星宇航空",
+      "summary": "預訂指定航班艙等並輸入指定優惠碼可享機票票價9折優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/travel/starlux-airlines/",
+      "validFrom": "2026-06-22",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-expedia-year-round-offer",
+      "category": "韓亞航空",
+      "title": "Expedia",
+      "summary": "92折優惠。",
+      "url": "https://www.americanexpress.com/hk/ch/benefits/shopping/offers/travel/expedia-year-round-offer.html",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-hotel-madera-hollywood",
+      "category": "韓亞航空",
+      "title": "木的地酒店 - 中環",
+      "summary": "透過以優惠碼「AMEXWINE」直接與酒店預訂客房，可獲贈指定紅酒1支(價值HK$300)。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/travel/hotel-madera-hollywood/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-trip-com",
+      "category": "韓亞航空",
+      "title": "Trip.com",
+      "summary": "預訂指定酒店住宿享高達92折優惠 預訂指定機票享高達HK$200優惠 預訂租車享95折優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/travel/trip-com/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "travel-fullerton-hotel",
+      "category": "韓亞航空",
+      "title": "香港富麗敦海洋公園酒店",
+      "summary": "預訂酒店享受住宿優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/travel/fullerton-hotel/",
+      "validFrom": "2026-01-09",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "lifestyle-mtm-labo",
+      "category": "生活",
+      "title": "mtm labo",
+      "summary": "選購指定正價護膚產品及面部專業護理即享獨家優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/mtm-labo/",
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31"
+    },
+    {
+      "id": "shopping-lightmac-medical-skincare-centre",
+      "category": "生活",
+      "title": "Lightmac Medical Skincare Centre",
+      "summary": "首次體驗指定全身按摩療程可享專屬優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/lightmac-medical-skincare-centre/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "lifestyle-modern-beauty-salon",
+      "category": "生活",
+      "title": "現代美容中心",
+      "summary": "選購正價貨品可享 8 折優惠及以優惠價首次體驗逆齡再生膠原療程。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/modern-beauty-salon/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-peak-tram",
+      "category": "生活",
+      "title": "香港山頂纜車",
+      "summary": "購買指定山頂纜車優惠套票(包括山頂纜車車票及摩天台428入場券)，可享票價95折優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/peak-tram/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "lifestyle-spa-by-mtm-labo",
+      "category": "生活",
+      "title": "SPA by mtm labo",
+      "summary": "首次惠顧單次正價水療服務可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/spa-by-mtm-labo/",
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31"
+    },
+    {
+      "id": "lifestyle-be-beauty",
+      "category": "生活",
+      "title": "Be Beauty",
+      "summary": "正價貨品可享 8 折優惠及以優惠價首次體驗珍珠淨白面部穴位按摩療程。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/be-beauty/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-fancl",
+      "category": "生活",
+      "title": "FANCL",
+      "summary": "選購任何貨品可獲贈核心回彈精華或水活嫩肌精華面膜，及免費皮膚體質分析服務。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/shopping/fancl/",
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31"
+    },
+    {
+      "id": "lifestyle-the-explorers",
+      "category": "生活",
+      "title": "探險家 - 香港富麗敦海洋公園酒店",
+      "summary": "兒童派對套餐每位兒童可享原價8折優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/the-explorers/",
+      "validFrom": "2025-07-29",
+      "validTo": "2025-12-31"
+    },
+    {
+      "id": "lifestyle-mu-lan-spa",
+      "category": "生活",
+      "title": "Mu-Lan Spa",
+      "summary": "正價貨品 8 折優惠及以優惠價首次體驗熱石明眸護理療程。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/mu-lan-spa/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "lifestyle-time-by-mtm-labo",
+      "category": "生活",
+      "title": "TIME by mtm labo",
+      "summary": "首次惠顧單次指定療程可享9折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/time-by-mtm-labo/",
+      "validFrom": "2025-01-01",
+      "validTo": "2025-12-31"
+    },
+    {
+      "id": "lifestyle-madame-tussauds",
+      "category": "生活",
+      "title": "香港杜莎夫人蠟像館",
+      "summary": "香港杜莎夫人蠟像館門票 + 名人紀念冊套裝 8折優惠(適用於正門售票處和官方網站)",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/madame-tussauds/",
+      "validFrom": "2026-02-16",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "lifestyle-events-catering",
+      "category": "生活",
+      "title": "泓閣 - 香港富麗敦海洋公園酒店",
+      "summary": "舉辦私人聚會及活動可享 9 折優惠",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/lifestyle/events-catering/",
+      "validFrom": "2026-01-09",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "shopping-hong-kong-adventist-hospital",
+      "category": "保障與健康",
+      "title": "香港港安醫院–司徒拔道",
+      "summary": "以套餐精選價享用指定身體檢查計劃(由普通科醫生主理)。",
+      "url": "https://www.americanexpress.com/hk/ch/benefits/shopping/offers/shopping/hong-kong-adventist-hospital.html",
+      "validFrom": null,
+      "validTo": null
+    },
+    {
+      "id": "well-being-hong-kong-adventist-hospital-stubbs-road",
+      "category": "保障與健康",
+      "title": "香港港安醫院 - 司徒拔道",
+      "summary": "智選身體檢查計劃可享88折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/well-being/hong-kong-adventist-hospital-stubbs-road/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "well-being-st-pauls-hospital",
+      "category": "保障與健康",
+      "title": "聖保祿醫院",
+      "summary": "以優惠價享用指定保健檢查計劃。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/well-being/st-pauls-hospital/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "well-being-gleneagles-hospital-hong-kong",
+      "category": "保障與健康",
+      "title": "港怡醫院",
+      "summary": "以優惠價享用指定身體檢查計劃。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/well-being/gleneagles-hospital-hong-kong/",
+      "validFrom": "2026-01-02",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "well-being-matilda-medical-centre-central",
+      "category": "保障與健康",
+      "title": "明德醫療中心(中環)",
+      "summary": "選購正價健康檢查計劃享優惠折扣。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/well-being/matilda-medical-centre-central/",
+      "validFrom": "2026-01-01",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "well-being-health-esdlife",
+      "category": "保障與健康",
+      "title": "健康網購",
+      "summary": "身體檢查計劃享額外95折優惠。",
+      "url": "https://www.americanexpress.com/zh-hk/benefits/offers/well-being/health-esdlife/",
+      "validFrom": "2026-05-08",
+      "validTo": "2026-12-31"
+    },
+    {
+      "id": "partner-diningcity-asia-home-region_id-28-lang-zh-HK-program-amexdining2026",
+      "category": "飲食",
+      "title": "豪華酒店禮遇",
+      "summary": "餐饗優惠條款及細則: 優惠期： 2026年7月1日 至 2026年12月31日 適用的美國運通卡： 美國運通卡（持有由美國運通或第三方機構簽發印有美國運通公司名稱、品牌或商標的美國運通基本卡或附屬卡會員，除特別註明外） 飲品優惠條款及細則: 全年盡享餐飲美食高達85折優惠",
+      "url": "https://partner.diningcity.asia/#/home?region_id=28&lang=zh-HK&program=amexdining2026",
+      "validFrom": "2026-07-01",
+      "validTo": "2026-12-31"
+    }
+  ]
+}

@@ -903,3 +903,76 @@ footer > a {
     font-size: 9px;
   }
 }
+
+/* Offers (all eligible Amex cards) */
+.offers {
+  margin-top: 40px;
+}
+.offer-filters {
+  grid-template-columns: minmax(220px, 1fr) 2fr;
+}
+.offer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.offer-chips button {
+  height: 44px;
+  padding: 0 14px;
+  font-size: 12px;
+  border-radius: 22px;
+}
+.offer-chips button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.offer-filters .result-summary {
+  grid-column: 1 / -1;
+}
+.offer-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.offer-grid a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.offer-grid a:hover {
+  border-color: var(--teal);
+}
+.offer-summary {
+  font-size: 12px;
+  color: var(--muted);
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.offer-link {
+  font-size: 11px;
+  color: var(--teal);
+  margin-top: 6px;
+}
+.offers-empty {
+  color: var(--muted);
+  padding: 24px 0;
+}
+@media (max-width: 700px) {
+  .offer-filters {
+    grid-template-columns: 1fr;
+  }
+}
