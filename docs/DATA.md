@@ -43,7 +43,7 @@ npm run build
 
 ## 鼎食聚（DiningCity）餐廳（diningcity.json）
 - AMEX 頁面連去 `partner.diningcity.asia`（`program=amexdining2026` 精選／全年餐饗；`program=amexplatsaving2026` Gourmet Club 饗味日常，白金卡）。該網站本身呼叫公開 JSON：`https://partnerapi.diningcity.asia/{program}/regions/28/restaurants?page=N`（`total_pages` header 分頁，`lang: zh-HK`／`en` header 取中英文）。
-- `scripts/import_diningcity.py` 轉成與 restaurants.json 相同格式，加 `promotions`：`featured`（標籤「精選優惠」）、`year-round`（「全年優惠」）、`gourmet-club`；原有名單一律為 `dining-benefit`。座標用 DiningCity 提供的 lat/lng（`precision: diningcity`），超出香港範圍即留 null。電話 `00000000`（分店多）會清空。
+- `scripts/import_diningcity.py` 轉成與 restaurants.json 相同格式，加 `promotions`：`featured`（標籤「精選優惠」）、`year-round`（「全年優惠」）、`gourmet-club`；原有名單一律為 `dining-benefit`，即白金卡「環球餐饗禮遇」（官方優惠頁 global-dining-credit；diningbenefit 只是其參與餐廳名單）。座標用 DiningCity 提供的 lat/lng（`precision: diningcity`），超出香港範圍即留 null。電話 `00000000`（分店多）會清空。
 - 前端合併兩個檔案：香港餐廳中英文名稱相同時只顯示一個標記，並列出所有優惠計劃。diningcity.json 載入失敗時，原有名單照常顯示。
 - 安全閥：任一計劃少於 10 間或總數跌超過一半即報錯不寫檔；與優惠同一個每日 workflow 執行。
 

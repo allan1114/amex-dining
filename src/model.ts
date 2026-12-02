@@ -29,11 +29,12 @@ export function isRegion(value: unknown): value is Region {
 export const PROMOTIONS = ['dining-benefit', 'featured', 'year-round', 'gourmet-club'] as const;
 export type Promotion = typeof PROMOTIONS[number];
 export const PROMOTION_LABELS: Record<'zh' | 'en', Record<Promotion, string>> = {
-  zh: { 'dining-benefit': '餐飲禮遇', featured: '精選餐饗優惠', 'year-round': '全年餐饗優惠', 'gourmet-club': 'Gourmet Club 饗味日常（白金卡）' },
-  en: { 'dining-benefit': 'Dining Benefit', featured: 'Featured Dining Offer', 'year-round': 'Year-round Dining Offer', 'gourmet-club': 'Gourmet Club (Platinum)' },
+  zh: { 'dining-benefit': '環球餐饗禮遇（白金卡）', featured: '精選餐饗優惠', 'year-round': '全年餐饗優惠', 'gourmet-club': 'Gourmet Club 饗味日常（白金卡）' },
+  en: { 'dining-benefit': 'Global Dining Credit (Platinum)', featured: 'Featured Dining Offer', 'year-round': 'Year-round Dining Offer', 'gourmet-club': 'Gourmet Club (Platinum)' },
 };
 export const PROMOTION_URLS: Record<Promotion, string> = {
-  'dining-benefit': AMEX_URL,
+  // restaurants.json is the participating list (AMEX_URL) of this offer page
+  'dining-benefit': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/global-dining-credit/index.html',
   featured: 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html',
   'year-round': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html',
   'gourmet-club': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html',
