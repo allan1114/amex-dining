@@ -19,7 +19,10 @@ MVP 1 為香港版，並非環球完整名單。餐廳參與資格完全以 AMEX
 - `data/coordinate-overrides.json` 保留每個政府候選與證據 URL，並綁定官方英文地址，地址改變會停止重用座標。
 - 無法可靠定位的新增餐廳保留在清單，座標為 null，絕不填入虛構座標或地區中心點。
 
-## 更新（人工審閱，不自動發布）
+## 更新
+每週一 `.github/workflows/refresh-data.yml` 自動抓取並直接發佈到 main（Vercel 自動部署）。抓取、測試或 build 失敗不會改動現有資料；餐廳數目跌幅超過 10% 時不發佈，改開 draft PR 待人手確認。新香港餐廳如無座標，仍會在名單顯示，需按下文人工補 override。
+
+手動更新：
 ```sh
 python3 scripts/import_restaurants.py
 python3 scripts/test_import.py
