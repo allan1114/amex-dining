@@ -60,3 +60,14 @@ describe('region & scope filtering (MVP 3)', () => {
     expect(filterOptions(overseasRows, 'district')).toEqual(['Singapore', 'Taipei City']);
   });
 });
+
+describe('promotion filter', () => {
+  it('keeps only restaurants in the chosen promotion', () => {
+    const rows: Restaurant[] = [
+      { id: 'p1', name: 'A', address: 'x', region: 'HK', coordinates: null, promotions: ['dining-benefit', 'gourmet-club'] },
+      { id: 'p2', name: 'B', address: 'x', region: 'HK', coordinates: null, promotions: ['year-round'] },
+    ];
+    expect(filterRestaurants(rows, { ...empty, promotion: 'gourmet-club' }).map((r) => r.id)).toEqual(['p1']);
+    expect(filterRestaurants(rows, { ...empty, promotion: '' }).map((r) => r.id)).toEqual(['p1', 'p2']);
+  });
+});

@@ -747,7 +747,7 @@ footer > a {
 .filters {
   display: grid;
   grid-template-columns:
-    minmax(220px, 2fr) minmax(130px, 1fr) minmax(130px, 1fr)
+    minmax(220px, 2fr) repeat(3, minmax(130px, 1fr))
     auto;
   gap: 12px;
   align-items: end;
@@ -975,4 +975,34 @@ footer > a {
   .offer-filters {
     grid-template-columns: 1fr;
   }
+}
+
+/* Promotion labels (which AMEX programme a restaurant belongs to) */
+.tags .promo,
+.details .promo {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: #e6eef5;
+  color: #1f4f7a;
+}
+.details .promo {
+  display: inline-block;
+  margin: 0 5px 6px 0;
+  font-size: 11px;
+}
+.tags .promo-featured,
+.details .promo-featured {
+  background: #fbe9e1;
+  color: #8a3b1c;
+}
+.tags .promo-year-round,
+.details .promo-year-round {
+  background: #e8f3ec;
+  color: #24613f;
+}
+.tags .promo-gourmet-club,
+.details .promo-gourmet-club {
+  background: #ecebf5;
+  color: #403a7a;
 }

@@ -15,6 +15,11 @@ import {
   safeUrl,
   isStale,
   snapshotAgeDays,
+  mergeSnapshots,
+  PROMOTIONS,
+  PROMOTION_LABELS,
+  PROMOTION_URLS,
+  type Promotion,
   REGION_LABELS,
   REGION_GROUPS,
   type Region,
@@ -92,6 +97,8 @@ const copy = {
     allDistricts: "所有地區",
     cuisine: "菜式",
     allCuisines: "所有菜式",
+    promotion: "優惠計劃",
+    allPromotions: "所有優惠計劃",
     scope: "範圍",
     scopeLabel: "本地或海外",
     local: "本地（香港）",
@@ -170,6 +177,8 @@ const copy = {
     allDistricts: "All districts",
     cuisine: "Cuisine",
     allCuisines: "All cuisines",
+    promotion: "Promotion",
+    allPromotions: "All promotions",
     scope: "Scope",
     scopeLabel: "Local or overseas",
     local: "Local (Hong Kong)",
@@ -237,6 +246,17 @@ function External({
     </a>
   ) : null;
 }
+function PromotionTags({ r, language }: { r: Restaurant; language: Language }) {
+  return (
+    <>
+      {(r.promotions ?? []).map((p) => (
+        <span key={p} className={`promo promo-${p}`}>
+          {PROMOTION_LABELS[language][p]}
+        </span>
+      ))}
+    </>
+  );
+}
 function Details({ r, language }: { r: Restaurant; language: Language }) {
   const phone = r.phone?.replace(/[\s().-]/g, "");
   const english = language === "en";
@@ -247,6 +267,7 @@ function Details({ r, language }: { r: Restaurant; language: Language }) {
         {r.cuisine || (english ? "Dining benefit" : "餐飲禮遇")}
       </p>
       <h3>{english ? r.nameEn || r.name : r.name}</h3>
+      <PromotionTags r={r} language={language} />
       {!english && r.nameEn && r.nameEn !== r.name && (
         <p className="english">{r.nameEn}</p>
       )}
@@ -284,9 +305,11 @@ function Details({ r, language }: { r: Restaurant; language: Language }) {
           </a>
         )}
         <External href={r.googleMapsUrl}>Google Maps</External>
-        <External href={AMEX_URL}>
-          {english ? "Official American Express benefit" : "美國運通官方禮遇"}
-        </External>
+        {[...new Set((r.promotions ?? ["dining-benefit"]).map((p) => PROMOTION_URLS[p]))].map((url) => (
+          <External key={url} href={url}>
+            {english ? "Official American Express benefit" : "美國運通官方禮遇"}
+          </External>
+        ))}
       </div>
     </div>
   );
@@ -358,15 +381,22 @@ function App() {
   useEffect(() => {
     const controller = new AbortController();
     setError(false);
-    fetch(`${import.meta.env.BASE_URL}data/restaurants.json`, {
-      signal: controller.signal,
-    })
-      .then((r) => {
+    const load = (file: string) =>
+      fetch(`${import.meta.env.BASE_URL}data/${file}`, {
+        signal: controller.signal,
+      }).then((r) => {
         if (!r.ok) throw Error("load");
-        return r.json();
-      })
-      .then(parseSnapshot)
-      .then(setData)
+        return r.json().then(parseSnapshot);
+      });
+    // DiningCity is a bonus layer: if it fails, the main list still loads.
+    Promise.all([
+      load("restaurants.json"),
+      load("diningcity.json").catch((e) => {
+        if (e.name === "AbortError") throw e;
+        return null;
+      }),
+    ])
+      .then(([base, extra]) => setData(mergeSnapshots(base, extra)))
       .catch((e) => {
         if (e.name !== "AbortError") setError(true);
       });
@@ -580,6 +610,25 @@ function App() {
                   ))}
                 </select>
               </label>
+              <label>
+                {t.promotion}
+                <select
+                  value={filters.promotion}
+                  onChange={(e) =>
+                    updateFilters({
+                      ...filters,
+                      promotion: e.target.value as Promotion | "",
+                    })
+                  }
+                >
+                  <option value="">{t.allPromotions}</option>
+                  {PROMOTIONS.map((p) => (
+                    <option key={p} value={p}>
+                      {PROMOTION_LABELS[language][p]}
+                    </option>
+                  ))}
+                </select>
+              </label>
               {overseasRegions.length > 0 && (
                 <label>
                   {t.scope}
@@ -627,6 +676,7 @@ function App() {
                   !filters.query &&
                   !filters.district &&
                   !filters.cuisine &&
+                  !filters.promotion &&
                   filters.scope === "local" &&
                   !filters.region
                 }
@@ -706,6 +756,7 @@ function App() {
                             ) : (
                               <span>{t.located}</span>
                             )}
+                            <PromotionTags r={r} language={language} />
                             {r.isInHotel && <span>{t.hotel}</span>}
                             {r.isNew && <span>{t.new}</span>}
                             {r.region !== "HK" && (

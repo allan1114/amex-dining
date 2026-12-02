@@ -1,0 +1,97 @@
+"""Import AMEX HK DiningCity (鼎食聚) restaurant lists (Python 3 stdlib) into
+public/data/diningcity.json, in the same row shape as restaurants.json plus
+`promotions`. The frontend merges it with restaurants.json.
+
+Programmes (the `program=` value AMEX links to on partner.diningcity.asia):
+  amexdining2026      精選／全年餐饗優惠 (all cards); the row's tag says which
+  amexplatsaving2026  Gourmet Club 饗味日常 (Platinum)
+Data: the public JSON the partner site itself calls,
+  https://partnerapi.diningcity.asia/{program}/regions/28/restaurants
+
+Usage: python3 scripts/import_diningcity.py [--dry-run]
+Refuses to write when a programme returns too few rows or the total drops by
+more than half versus the current file (likely an API change, not real churn).
+"""
+import argparse, datetime, json, pathlib, time, urllib.parse, urllib.request
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+OUT = ROOT / 'public' / 'data' / 'diningcity.json'
+API = 'https://partnerapi.diningcity.asia/{program}/regions/28/restaurants?handle=&page={page}&per_page=50'
+SOURCE = 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html'
+# program -> (promotion key when the row has no matching tag, {tag name: promotion key})
+PROGRAMS = {
+    'amexdining2026': ('year-round', {'全年優惠': 'year-round', '精選優惠': 'featured'}),
+    'amexplatsaving2026': ('gourmet-club', {}),
+}
+MIN_ROWS = 10
+HK_BBOX = (22.10, 22.60, 113.80, 114.50)
+
+def fetch_program(program, lang):
+    rows, page = [], 1
+    while True:
+        req = urllib.request.Request(API.format(program=program, page=page), headers={'lang': lang, 'User-Agent': 'Mozilla/5.0 (amex-dining)'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            rows += json.load(r); total = int(r.headers.get('total_pages') or 1)
+        if page >= total: return rows
+        page += 1; time.sleep(0.3)
+
+def coords(rest):
+    lat, lng = rest.get('lat'), rest.get('lng')
+    if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float))): return None
+    s, n, w, e = HK_BBOX
+    if not (s <= lat <= n and w <= lng <= e): return None
+    return {'lat': lat, 'lng': lng, 'source': 'https://partner.diningcity.asia/', 'precision': 'diningcity'}
+
+def normalize(program, zh_rows, en_rows):
+    default, tagmap = PROGRAMS[program]
+    en = {r['restaurant']['id']: r['restaurant'] for r in en_rows}
+    out = []
+    for row in zh_rows:
+        rest = row['restaurant']; e = en.get(rest['id'], {})
+        promos = sorted({tagmap[t['name']] for t in row.get('tags', []) if t.get('name') in tagmap}) or [default]
+        phone = (rest.get('phone') or '').strip()
+        addr = (rest.get('address') or '').strip()
+        out.append({
+            'id': f"dc-{rest['id']}",
+            'name': rest['name'].strip(),
+            'nameEn': (e.get('name') or '').strip() or None,
+            'address': addr,
+            'addressEn': (e.get('address') or '').strip() or None,
+            'district': (rest.get('location') or {}).get('name') or '',
+            'cuisine': ((rest.get('cuisines') or [{}])[0]).get('name') or '',
+            'website': row.get('detail_url') or '',
+            'phone': '' if set(phone) <= {'0'} else phone,  # DiningCity uses 00000000 for "see outlets"
+            'googleMapsUrl': f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(rest['name'] + ' ' + addr)}",
+            'region': 'HK',
+            'promotions': promos,
+            'coordinates': coords(rest),
+        })
+    return out
+
+def merge(lists):
+    """Same restaurant in two programmes → one row with both promotions."""
+    by_id = {}
+    for rows in lists:
+        for r in rows:
+            if r['id'] in by_id: by_id[r['id']]['promotions'] = sorted(set(by_id[r['id']]['promotions']) | set(r['promotions']))
+            else: by_id[r['id']] = r
+    return list(by_id.values())
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--dry-run', action='store_true'); args = ap.parse_args()
+    lists = []
+    for program in PROGRAMS:
+        zh = fetch_program(program, 'zh-HK')
+        if len(zh) < MIN_ROWS: raise SystemExit(f'{program}: only {len(zh)} rows; API may have changed. Not writing.')
+        lists.append(normalize(program, zh, fetch_program(program, 'en')))
+        print(f'{program}: {len(zh)} rows')
+    rows = merge(lists)
+    before = len(json.loads(OUT.read_text())['restaurants']) if OUT.exists() else 0
+    if before and len(rows) * 2 < before: raise SystemExit(f'Row count dropped {before} -> {len(rows)}; not writing.')
+    print(f'DiningCity restaurants: {before} -> {len(rows)}, mapped {sum(1 for r in rows if r["coordinates"])}')
+    if args.dry_run: return
+    snap = {'sourceUrl': SOURCE, 'fetchedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'regions': ['HK'], 'restaurants': rows}
+    tmp = OUT.with_suffix('.tmp'); tmp.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + '\n'); tmp.replace(OUT)
+    print(f'Wrote {OUT}')
+
+if __name__ == '__main__':
+    main()

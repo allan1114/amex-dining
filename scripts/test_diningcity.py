@@ -1,0 +1,37 @@
+import importlib.util, json, pathlib, unittest
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('dc', ROOT / 'scripts' / 'import_diningcity.py')
+assert spec is not None and spec.loader is not None
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+
+def api_row(rid, name='去滾', tags=(), lat=22.27, lng=114.18, phone='25438222'):
+    return {'detail_url': f'https://partner.diningcity.asia/profile?restaurant_id={rid}', 'tags': [{'name': t} for t in tags],
+            'restaurant': {'id': rid, 'name': name, 'address': '銅鑼灣', 'lat': lat, 'lng': lng, 'phone': phone,
+                           'location': {'name': '銅鑼灣'}, 'cuisines': [{'name': '廣東菜'}]}}
+
+class DiningCityTests(unittest.TestCase):
+    def test_tags_map_to_promotions(self):
+        rows = mod.normalize('amexdining2026', [api_row(1, tags=['精選優惠']), api_row(2), api_row(3, tags=['全年優惠', '精選優惠'])], [])
+        self.assertEqual([r['promotions'] for r in rows], [['featured'], ['year-round'], ['featured', 'year-round']])
+        self.assertEqual(mod.normalize('amexplatsaving2026', [api_row(4)], [])[0]['promotions'], ['gourmet-club'])
+
+    def test_english_and_cleanup(self):
+        r = mod.normalize('amexdining2026', [api_row(1, phone='00000000', lat=None)], [{'restaurant': {'id': 1, 'name': 'A Smoking Affair', 'address': 'Causeway Bay'}}])[0]
+        self.assertEqual((r['id'], r['nameEn'], r['phone'], r['coordinates']), ('dc-1', 'A Smoking Affair', '', None))
+
+    def test_out_of_hk_coordinates_dropped(self):
+        self.assertIsNone(mod.normalize('amexdining2026', [api_row(1, lat=31.2, lng=121.4)], [])[0]['coordinates'])
+
+    def test_same_restaurant_in_two_programmes_merges(self):
+        a = mod.normalize('amexdining2026', [api_row(1)], []); b = mod.normalize('amexplatsaving2026', [api_row(1)], [])
+        merged = mod.merge([a, b])
+        self.assertEqual(len(merged), 1); self.assertEqual(merged[0]['promotions'], ['gourmet-club', 'year-round'])
+
+    def test_snapshot_shape(self):
+        rows = json.loads((ROOT / 'public' / 'data' / 'diningcity.json').read_text())['restaurants']
+        self.assertGreaterEqual(len(rows), mod.MIN_ROWS); self.assertEqual(len(rows), len({r['id'] for r in rows}))
+        for r in rows:
+            self.assertTrue(r['name']); self.assertTrue(r['promotions']); self.assertTrue(r['website'].startswith('https://'))
+
+if __name__ == '__main__':
+    unittest.main()
