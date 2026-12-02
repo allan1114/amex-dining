@@ -1,0 +1,67 @@
+name: Refresh AMEX offers
+# Daily scrape of the AMEX HK offer pages (scripts/import_offers.py), published
+# straight to main (Vercel redeploys on push). Safety valves:
+# - the importer refuses to write if it parses < MIN_OFFERS or most detail pages fail
+#   → job fails, GitHub emails the owner, live data untouched.
+# - if the offer count drops by more than MAX_DROP_PCT, nothing is published;
+#   a draft PR is opened instead for a human to check.
+on:
+  schedule:
+    - cron: '43 22 * * *' # daily 22:43 UTC (06:43 HKT)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: refresh-data # shared with the restaurant refresh so the two never race on main
+env:
+  MAX_DROP_PCT: 50
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Fetch fresh offers
+        shell: bash
+        run: |
+          count() { python3 -c "import json;print(len(json.load(open('public/data/offers.json'))['offers']))"; }
+          before=$(count)
+          python3 scripts/import_offers.py | tee refresh-summary.txt
+          after=$(count)
+          echo "Offers: $before -> $after"
+          if [ $(( (before - after) * 100 )) -gt $(( before * MAX_DROP_PCT )) ]; then
+            echo "SAFE=false" >> "$GITHUB_ENV"
+            echo "::warning::Offer count dropped $before -> $after (> ${MAX_DROP_PCT}%). Opening a PR instead of publishing."
+          else
+            echo "SAFE=true" >> "$GITHUB_ENV"
+          fi
+          { echo "優惠數目 $before → $after，跌幅超過 ${MAX_DROP_PCT}%，未有自動發佈。請確認 AMEX 頁面是否改版後再合併。"; echo; echo '```'; cat refresh-summary.txt; echo '```'; } > pr-body.md
+      - run: python3 scripts/test_offers.py
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Publish to main
+        if: env.SAFE == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/offers.json
+          # fetchedAt always changes; only publish when an offer itself changed.
+          git diff --cached -U0 | grep -E '^[+-] ' | grep -vq '"fetchedAt"' || { echo 'No offer changes'; exit 0; }
+          git commit -m 'data: refresh AMEX offers' -m "$(cat refresh-summary.txt)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Open PR for review (suspicious drop)
+        if: env.SAFE != 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/refresh-amex-offers
+          add-paths: public/data/offers.json
+          commit-message: 'data: refresh AMEX offers (needs review)'
+          title: '⚠️ data: AMEX 優惠數目大跌，需人手確認'
+          body-path: pr-body.md
+          draft: true
