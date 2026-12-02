@@ -1,7 +1,9 @@
 name: Refresh AMEX data
-# Weekly pull from the official AMEX dining API. Opens/updates a PR for human
-# review (docs/DATA.md: never auto-publish). A failed fetch fails the job, so
-# GitHub emails the owner and the existing snapshot stays untouched.
+# Weekly pull from the official AMEX dining API, published straight to main
+# (Vercel redeploys on push). Safety valves:
+# - fetch/test/build failure fails the job → GitHub emails the owner, live data untouched.
+# - if the restaurant count drops by more than MAX_DROP_PCT, nothing is published;
+#   a draft PR is opened instead for a human to check (guards against a broken/empty API).
 on:
   schedule:
     - cron: '17 2 * * 1' # Mondays 02:17 UTC (10:17 HKT)
@@ -9,6 +11,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
+concurrency: refresh-data
+env:
+  MAX_DROP_PCT: 10
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -22,18 +27,38 @@ jobs:
       - name: Fetch fresh snapshot
         shell: bash # explicit = -eo pipefail, so a failed fetch isn't masked by tee
         run: |
+          count() { python3 -c "import json;print(len(json.load(open('public/data/restaurants.json'))['restaurants']))"; }
+          before=$(count)
           python3 scripts/refresh.py --all --write | tee refresh-summary.txt
-          { echo '自動從 AMEX 官方 API 更新餐廳資料，請審閱後合併。'; echo; echo '新增餐廳如無座標，需按 docs/DATA.md 人工核對後加入 override。'; echo; echo '```'; cat refresh-summary.txt; echo '```'; } > pr-body.md
-      # PRs opened with GITHUB_TOKEN don't trigger verify.yml, so check here.
+          after=$(count)
+          echo "Restaurants: $before -> $after"
+          if [ $(( (before - after) * 100 )) -gt $(( before * MAX_DROP_PCT )) ]; then
+            echo "SAFE=false" >> "$GITHUB_ENV"
+            echo "::warning::Restaurant count dropped $before -> $after (> ${MAX_DROP_PCT}%). Opening a PR instead of publishing."
+          else
+            echo "SAFE=true" >> "$GITHUB_ENV"
+          fi
+          { echo "餐廳數目 $before → $after，跌幅超過 ${MAX_DROP_PCT}%，未有自動發佈。請確認 AMEX API 是否正常後再合併。"; echo; echo '```'; cat refresh-summary.txt; echo '```'; } > pr-body.md
       - run: python3 scripts/test_import.py
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - uses: peter-evans/create-pull-request@v7
+      - name: Publish to main
+        if: env.SAFE == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/restaurants.json
+          git diff --cached --quiet && { echo 'No changes'; exit 0; }
+          git commit -m 'data: refresh AMEX dining snapshot' -m "$(sed -n '1,8p' refresh-summary.txt)"
+          git push origin HEAD:main
+      - name: Open PR for review (suspicious drop)
+        if: env.SAFE != 'true'
+        uses: peter-evans/create-pull-request@v7
         with:
           branch: bot/refresh-amex-data
           add-paths: public/data/restaurants.json
-          commit-message: 'data: refresh AMEX dining snapshot'
-          title: 'data: 每週更新 AMEX 餐廳資料'
+          commit-message: 'data: refresh AMEX dining snapshot (needs review)'
+          title: '⚠️ data: AMEX 餐廳數目大跌，需人手確認'
           body-path: pr-body.md
           draft: true
