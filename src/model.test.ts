@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeUrl, parseSnapshot, hasCoordinates, snapshotAgeDays, isStale, STALE_DAYS, isRegion, REGION_LABELS, REGION_GROUPS, SUPPORTED_REGIONS } from './model';
+import { safeUrl, parseSnapshot, hasCoordinates, snapshotAgeDays, isStale, STALE_DAYS, isRegion, REGION_LABELS, REGION_GROUPS, SUPPORTED_REGIONS, mergeSnapshots, type Restaurant, type Snapshot } from './model';
 
 describe('external URLs', () => {
   it('allows only absolute http(s) without credentials', () => {
@@ -73,5 +73,26 @@ describe('stale detection', () => {
     const stale = new Date(now.getTime() - 90 * 86400_000).toISOString();
     expect(isStale(fresh, now)).toBe(false);
     expect(isStale(stale, now)).toBe(true);
+  });
+});
+
+describe('mergeSnapshots (DiningCity layer)', () => {
+  const snap = (restaurants: Restaurant[]): Snapshot => ({ sourceUrl: 'https://example.com/', fetchedAt: '2026-12-02T00:00:00Z', regions: ['HK'], restaurants });
+  const row = (id: string, name: string, extra: Partial<Restaurant> = {}): Restaurant => ({ id, name, address: 'x', region: 'HK', coordinates: null, ...extra });
+  it('defaults the original list to the dining-benefit promotion', () => {
+    const parsed = parseSnapshot({ ...snap([row('a', 'A')]) });
+    expect(parsed.restaurants[0].promotions).toEqual(['dining-benefit']);
+  });
+  it('adds promotions to a name match instead of a second pin, appends the rest', () => {
+    const base = snap([row('a', '海景', { nameEn: 'Harbour View', promotions: ['dining-benefit'] }), row('b', 'Tokyo', { region: 'US' as never })]);
+    const dc = snap([row('dc-1', 'harbour  view', { promotions: ['gourmet-club'] }), row('dc-2', 'Tokyo', { promotions: ['featured'] })]);
+    const out = mergeSnapshots(base, dc).restaurants;
+    expect(out.map((r) => r.id)).toEqual(['a', 'b', 'dc-2']); // overseas 'Tokyo' is not an HK match
+    expect(out[0].promotions).toEqual(['dining-benefit', 'gourmet-club']);
+    expect(base.restaurants[0].promotions).toEqual(['dining-benefit']); // input not mutated
+  });
+  it('returns the base unchanged when DiningCity failed to load', () => {
+    const base = snap([row('a', 'A')]);
+    expect(mergeSnapshots(base, null)).toBe(base);
   });
 });

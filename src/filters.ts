@@ -1,8 +1,8 @@
-import type { Region, Restaurant } from './model';
+import type { Promotion, Region, Restaurant } from './model';
 import { SUPPORTED_REGIONS, isRegion } from './model';
 export type Scope = 'local' | 'overseas' | 'all';
-export interface Filters { query: string; district: string; cuisine: string; scope: Scope; region: Region | '' }
-const EMPTY_FILTERS: Filters = { query: '', district: '', cuisine: '', scope: 'local', region: '' };
+export interface Filters { query: string; district: string; cuisine: string; scope: Scope; region: Region | ''; promotion: Promotion | '' }
+const EMPTY_FILTERS: Filters = { query: '', district: '', cuisine: '', scope: 'local', region: '', promotion: '' };
 export { EMPTY_FILTERS };
 const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase('en').trim();
 function matchesScope(region: Region, scope: Scope): boolean {
@@ -17,6 +17,7 @@ export function filterRestaurants(restaurants: Restaurant[], filters: Filters): 
     return (!filters.district || r.district === filters.district) &&
       (!filters.cuisine || r.cuisine === filters.cuisine) &&
       (!filters.region || r.region === filters.region) &&
+      (!filters.promotion || !!r.promotions?.includes(filters.promotion)) &&
       matchesScope(r.region, filters.scope) &&
       terms.every((term) => text.includes(term));
   });

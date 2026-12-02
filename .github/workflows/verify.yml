@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: python3 scripts/test_import.py
       - run: python3 scripts/test_offers.py
+      - run: python3 scripts/test_diningcity.py
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium

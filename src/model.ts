@@ -25,6 +25,20 @@ export const REGION_GROUPS: Record<'local' | 'overseas', Region[]> = {
 export function isRegion(value: unknown): value is Region {
   return typeof value === 'string' && (SUPPORTED_REGIONS as readonly string[]).includes(value);
 }
+/** Which AMEX promotion a restaurant belongs to. `dining-benefit` = the original restaurants.json list. */
+export const PROMOTIONS = ['dining-benefit', 'featured', 'year-round', 'gourmet-club'] as const;
+export type Promotion = typeof PROMOTIONS[number];
+export const PROMOTION_LABELS: Record<'zh' | 'en', Record<Promotion, string>> = {
+  zh: { 'dining-benefit': '餐飲禮遇', featured: '精選餐饗優惠', 'year-round': '全年餐饗優惠', 'gourmet-club': 'Gourmet Club 饗味日常（白金卡）' },
+  en: { 'dining-benefit': 'Dining Benefit', featured: 'Featured Dining Offer', 'year-round': 'Year-round Dining Offer', 'gourmet-club': 'Gourmet Club (Platinum)' },
+};
+export const PROMOTION_URLS: Record<Promotion, string> = {
+  'dining-benefit': AMEX_URL,
+  featured: 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html',
+  'year-round': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html',
+  'gourmet-club': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html',
+};
+const isPromotion = (v: unknown): v is Promotion => typeof v === 'string' && (PROMOTIONS as readonly string[]).includes(v);
 export interface Restaurant {
   id: string;
   name: string;
@@ -39,6 +53,7 @@ export interface Restaurant {
   isInHotel?: boolean;
   isNew?: boolean;
   region: Region;
+  promotions?: Promotion[];
   coordinates: null | { lat: number; lng: number; source?: string; precision?: string };
 }
 export interface Snapshot {
@@ -86,7 +101,25 @@ export function parseSnapshot(raw: unknown): Snapshot {
       if (r[key] != null && typeof r[key] !== 'string') throw new Error('Invalid restaurant field');
     }
     if (!isRegion(r.region)) throw new Error(`Invalid restaurant region: ${r.region}`);
-    return { ...r, coordinates: hasCoordinates(r) ? r.coordinates : null };
+    const promotions = Array.isArray(r.promotions) ? r.promotions.filter(isPromotion) : [];
+    return { ...r, promotions: promotions.length ? promotions : ['dining-benefit' as const], coordinates: hasCoordinates(r) ? r.coordinates : null };
   });
   return { sourceUrl: d.sourceUrl, fetchedAt: d.fetchedAt, regions: regionList, restaurants };
+}
+
+const nameKey = (v?: string) => (v ?? '').normalize('NFKC').toLocaleLowerCase('en').replace(/\s+/g, '');
+/** Add DiningCity rows to the main snapshot. A DiningCity restaurant whose HK name (zh or en)
+ * matches an existing row adds its promotions to that row instead of a second pin. */
+export function mergeSnapshots(base: Snapshot, extra: Snapshot | null): Snapshot {
+  if (!extra) return base;
+  const rows: Restaurant[] = base.restaurants.map((r) => ({ ...r, promotions: [...(r.promotions ?? [])] }));
+  const byName = new Map<string, Restaurant>();
+  for (const r of rows) if (r.region === 'HK') for (const k of [nameKey(r.name), nameKey(r.nameEn)]) if (k) byName.set(k, r);
+  const ids = new Set(rows.map((r) => r.id));
+  for (const r of extra.restaurants) {
+    const match = byName.get(nameKey(r.name)) ?? byName.get(nameKey(r.nameEn));
+    if (match) { match.promotions = [...new Set([...(match.promotions ?? []), ...(r.promotions ?? [])])]; continue; }
+    if (!ids.has(r.id)) { rows.push(r); ids.add(r.id); }
+  }
+  return { ...base, restaurants: rows };
 }

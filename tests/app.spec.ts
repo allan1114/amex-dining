@@ -14,6 +14,16 @@ const snapshot = JSON.parse(
 const hkCount = snapshot.restaurants.filter(
   (r: { region: string }) => r.region === "HK",
 ).length;
+const diningCity = JSON.parse(
+  readFileSync(new URL("../public/data/diningcity.json", import.meta.url), "utf8"),
+);
+// Tests that count rows from restaurants.json run without the DiningCity layer
+// (which also proves the page still works when diningcity.json is unavailable).
+async function withoutDiningCity(page: import("@playwright/test").Page) {
+  await page.route("**/data/diningcity.json", (route) =>
+    route.fulfill({ status: 404, body: "" }),
+  );
+}
 const firstLocal =
   snapshot.restaurants.find((r: { region: string }) => r.region === "HK") ??
   snapshot.restaurants[0];
@@ -46,6 +56,7 @@ async function dismissPopup(
 test("real snapshot renders and list opens pin details", async ({
   page,
 }, testInfo) => {
+  await withoutDiningCity(page);
   test.skip(
     testInfo.project.name === "mobile",
     "On mobile the leaflet popup close button is pushed off-viewport by autoPan and marker clicks on tiny viewports are flaky; covered by desktop + the dedicated scope-selector E2E.",
@@ -107,6 +118,7 @@ test("real snapshot renders and list opens pin details", async ({
 });
 
 test("failed data load has working retry", async ({ page }) => {
+  await withoutDiningCity(page);
   let fail = true;
   await page.route("**/data/restaurants.json", (route) =>
     fail
@@ -197,6 +209,7 @@ test("unmapped, unsafe URLs, shared coordinates and tile failures remain usable"
 test("scope selector switches between local, overseas and a specific region (MVP 3)", async ({
   page,
 }) => {
+  await withoutDiningCity(page);
   // Sanity: the real snapshot must include overseas regions for this test to be meaningful.
   const overseas = snapshot.restaurants.filter(
     (r: { region: string }) => r.region !== "HK",
@@ -294,4 +307,18 @@ test('offers section lists live offers and filters by category', async ({ page }
   expect(shopping).toBeLessThan(total);
   await offers.getByRole('searchbox').fill('zzzz-no-match');
   await expect(offers.getByText('找不到符合條件的優惠')).toBeVisible();
+});
+
+test("DiningCity restaurants join the map with their promotion labelled", async ({ page }) => {
+  await page.goto("/");
+  const gourmet = diningCity.restaurants.filter((r: { promotions: string[] }) =>
+    r.promotions.includes("gourmet-club"),
+  );
+  await page.getByLabel("優惠計劃").selectOption("gourmet-club");
+  await expect(page.locator(".restaurant-button")).toHaveCount(gourmet.length);
+  await expect(
+    page.locator(".restaurant-button .promo-gourmet-club").first(),
+  ).toHaveText("Gourmet Club 饗味日常（白金卡）");
+  await page.getByLabel("優惠計劃").selectOption("featured");
+  await expect(page.locator(".restaurant-button .promo-featured").first()).toBeVisible();
 });
