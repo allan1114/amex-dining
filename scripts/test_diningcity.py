@@ -31,6 +31,16 @@ class DiningCityTests(unittest.TestCase):
         merged = mod.merge([a, b])
         self.assertEqual(len(merged), 1); self.assertEqual(merged[0]['promotions'], ['gourmet-club', 'year-round'])
 
+    def test_extras_follow_amex_page_and_yield_to_diningcity(self):
+        page = '<li>Penthouse</li><li>Sepoy Mess</li><li>城中鴨子</li>'
+        names = [r['name'] for r in mod.extras([], page)]
+        self.assertEqual(names, ['Penthouse', 'Sepoy Mess', '城中鴨子'])  # Louise / 美中 not on this page → dropped
+        dc = mod.normalize('amexplatsaving2026', [api_row(9, name='SEPOY MESS')], [])
+        self.assertNotIn('Sepoy Mess', [r['name'] for r in mod.extras(dc, page)])  # DiningCity has it now
+        self.assertEqual(len(mod.extras([], None)), 5)  # page unreachable → keep all
+        r = mod.extras([], page)[0]
+        self.assertEqual((r['promotions'], r['region'], r['coordinates']['precision']), (['gourmet-club'], 'HK', 'building'))
+
     def test_snapshot_shape(self):
         rows = json.loads((ROOT / 'public' / 'data' / 'diningcity.json').read_text())['restaurants']
         self.assertGreaterEqual(len(rows), mod.MIN_ROWS); self.assertEqual(len(rows), len({r['id'] for r in rows}))

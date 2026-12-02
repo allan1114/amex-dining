@@ -49,7 +49,8 @@ npm run build
 - 安全閥：任一計劃少於 10 間或總數跌超過一半即報錯不寫檔；與優惠同一個每日 workflow 執行。
 
 ## 已知來源差異（2026-12-02 核對）
-- AMEX Gourmet Club 頁列出 56 間，DiningCity 亦 56 間，但名單不完全一樣：城中鴨子、美中‧鴨子、Penthouse、Louise（主餐廳）、Sepoy Mess 只見於 AMEX 頁；Shahrazad 只見於 DiningCity。兩邊都是官方來源，本網站照 DiningCity 資料顯示。
+- AMEX Gourmet Club 頁列出 56 間，DiningCity 亦 56 間，但名單不完全一樣：城中鴨子、美中‧鴨子、Penthouse、Louise（主餐廳）、Sepoy Mess 只見於 AMEX 頁；Shahrazad 只見於 DiningCity。
+- 以上 5 間由 `data/gourmet-club-extra.json` 補上（地址照抄 AMEX 頁）。Penthouse、Louise、Sepoy Mess 用同一大廈內 DiningCity 餐廳的座標（`precision: building`）；城中鴨子及美中‧鴨子為多分店，AMEX 無單一地址，只在名單顯示。每日更新時，AMEX 頁不再列出的會自動移除；DiningCity 一旦收錄同名餐廳，就改用 DiningCity 資料。
 - 優惠「新加坡旅遊禮遇」及「香港港安醫院–司徒拔道」官方頁沒有優惠期，網站顯示「優惠期見官網」。
 
 ## 限制
