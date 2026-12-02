@@ -41,6 +41,9 @@ def coords(rest):
     if not (s <= lat <= n and w <= lng <= e): return None
     return {'lat': lat, 'lng': lng, 'source': 'https://partner.diningcity.asia/', 'precision': 'diningcity'}
 
+def is_placeholder(address):
+    return not address or '分店' in address
+
 def normalize(program, zh_rows, en_rows):
     default, tagmap = PROGRAMS[program]
     en = {r['restaurant']['id']: r['restaurant'] for r in en_rows}
@@ -63,7 +66,8 @@ def normalize(program, zh_rows, en_rows):
             'googleMapsUrl': f"https://www.google.com/maps/search/?api=1&query={urllib.parse.quote(rest['name'] + ' ' + addr)}",
             'region': 'HK',
             'promotions': promos,
-            'coordinates': coords(rest),
+            # Chains list '詳情請參閱餐廳分店地址' with a placeholder pin; no single real location.
+            'coordinates': None if is_placeholder(addr) else coords(rest),
         })
     return out
 

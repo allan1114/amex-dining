@@ -108,17 +108,29 @@ export function parseSnapshot(raw: unknown): Snapshot {
   return { sourceUrl: d.sourceUrl, fetchedAt: d.fetchedAt, regions: regionList, restaurants };
 }
 
-const nameKey = (v?: string) => (v ?? '').normalize('NFKC').toLocaleLowerCase('en').replace(/\s+/g, '');
-/** Add DiningCity rows to the main snapshot. A DiningCity restaurant whose HK name (zh or en)
- * matches an existing row adds its promotions to that row instead of a second pin. */
+// Letters/digits/CJK only, so "Nadaman (Island Shangri-la)" == "Nadaman - Island Shangri-La".
+const nameKey = (v?: string) => (v ?? '').normalize('NFKC').toLocaleLowerCase('en').replace(/[^\p{L}\p{N}]/gu, '');
+const metres = (a: Restaurant['coordinates'], b: Restaurant['coordinates']) =>
+  a && b ? 111_000 * Math.hypot(a.lat - b.lat, (a.lng - b.lng) * Math.cos((a.lat * Math.PI) / 180)) : Infinity;
+export const SAME_PLACE_METRES = 150;
+/** Same restaurant across lists: equal name, or one name contains the other (DiningCity adds
+ * " - Hotel name") while the pins are within SAME_PLACE_METRES. Checks zh and en names. */
+export function sameRestaurant(a: Restaurant, b: Restaurant): boolean {
+  const as = [nameKey(a.name), nameKey(a.nameEn)].filter((k) => k.length >= 2);
+  const bs = [nameKey(b.name), nameKey(b.nameEn)].filter((k) => k.length >= 2);
+  if (as.some((x) => bs.includes(x))) return true;
+  return metres(a.coordinates, b.coordinates) <= SAME_PLACE_METRES &&
+    as.some((x) => bs.some((y) => x.includes(y) || y.includes(x)));
+}
+/** Add DiningCity rows to the main snapshot. A DiningCity restaurant that is the same HK
+ * restaurant as an existing row adds its promotions to that row instead of a second pin. */
 export function mergeSnapshots(base: Snapshot, extra: Snapshot | null): Snapshot {
   if (!extra) return base;
   const rows: Restaurant[] = base.restaurants.map((r) => ({ ...r, promotions: [...(r.promotions ?? [])] }));
-  const byName = new Map<string, Restaurant>();
-  for (const r of rows) if (r.region === 'HK') for (const k of [nameKey(r.name), nameKey(r.nameEn)]) if (k) byName.set(k, r);
+  const hk = rows.filter((r) => r.region === 'HK');
   const ids = new Set(rows.map((r) => r.id));
   for (const r of extra.restaurants) {
-    const match = byName.get(nameKey(r.name)) ?? byName.get(nameKey(r.nameEn));
+    const match = hk.find((h) => sameRestaurant(h, r)); // ponytail: O(n·m) scan, ~50×250 rows; index by grid cell if lists grow 100×
     if (match) { match.promotions = [...new Set([...(match.promotions ?? []), ...(r.promotions ?? [])])]; continue; }
     if (!ids.has(r.id)) { rows.push(r); ids.add(r.id); }
   }

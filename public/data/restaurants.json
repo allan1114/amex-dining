@@ -1,7 +1,7 @@
 {
   "sourceUrl": "https://www.americanexpress.com/zh-hk/benefits/diningbenefit/",
   "apiUrl": "https://dining-offers-prod.amex.r53.tuimedia.com/api/country/{region}/merchants?origin=hk",
-  "fetchedAt": "2026-11-30T11:37:39.153919+00:00",
+  "fetchedAt": "2026-12-02T11:31:17.870264+00:00",
   "regions": [
     "AT",
     "AU",
@@ -5535,27 +5535,6 @@
       }
     },
     {
-      "id": "daf1f251-cded-47eb-b2cd-668bf3808c38",
-      "name": "Flamenco",
-      "nameEn": "Flamenco",
-      "address": "EmQuartier, 9th Floor, Sukhumvit Rd., Khlongtan, Khlongtoei",
-      "addressEn": "EmQuartier, 9th Floor, Sukhumvit Rd., Khlongtan, Khlongtoei",
-      "district": "Bangkok",
-      "cuisine": "國際菜式",
-      "website": "",
-      "phone": "+66 2 003 6006",
-      "googleMapsUrl": "https://www.google.com/maps/search/Flamenco,+EmQuartier%2C+9th+Floor%2C+Sukhumvit+Rd.%2C+Khlongtan%2C+Khlongtoei,+Bangkok/@13.7312253,100.5694763",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "TH",
-      "coordinates": {
-        "lat": 13.7312253,
-        "lng": 100.5694763,
-        "source": "https://www.google.com/maps/search/Flamenco,+EmQuartier%2C+9th+Floor%2C+Sukhumvit+Rd.%2C+Khlongtan%2C+Khlongtoei,+Bangkok/@13.7312253,100.5694763",
-        "precision": "official-map-link"
-      }
-    },
-    {
       "id": "4b8c0790-ac87-4fed-9add-7267e3383598",
       "name": "Flat Marble & Wine",
       "nameEn": "Flat Marble & Wine",
@@ -6700,85 +6679,6 @@
       }
     },
     {
-      "id": "0e11dbc8-d3f5-479c-a160-e85ceebedae8",
-      "name": "El Gaucho Am Rochusmarkt",
-      "nameEn": "El Gaucho Am Rochusmarkt",
-      "address": "Rochusplatz 1",
-      "addressEn": "Rochusplatz 1",
-      "district": "Wien",
-      "cuisine": "扒房",
-      "website": "https://www.elgaucho.at/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=El+Gaucho+Am+Rochusmarkt,+Rochusplatz+1,+Wien&query_place_id=ChIJIxZwdW4HbUcR5E5mkfJrxto",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": null
-    },
-    {
-      "id": "c348a620-b84f-472d-a8fc-671e4b92a4dd",
-      "name": "El Gaucho Im Design Tower",
-      "nameEn": "El Gaucho Im Design Tower",
-      "address": "Praterstraße 1",
-      "addressEn": "Praterstraße 1",
-      "district": "Wien",
-      "cuisine": "扒房",
-      "website": "https://www.elgaucho.at/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/El+Gaucho+Im+Design+Tower,+Praterstra%C3%9Fe+1,+Wien/@48.2128928,16.3800838",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": {
-        "lat": 48.2128928,
-        "lng": 16.3800838,
-        "source": "https://www.google.com/maps/search/El+Gaucho+Im+Design+Tower,+Praterstra%C3%9Fe+1,+Wien/@48.2128928,16.3800838",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "c1c3e62f-3096-4132-9816-70a220e4117c",
-      "name": "El Gaucho Im Josefsbad",
-      "nameEn": "El Gaucho Im Josefsbad",
-      "address": "Josefsplatz 2",
-      "addressEn": "Josefsplatz 2",
-      "district": "Baden",
-      "cuisine": "扒房",
-      "website": "https://www.elgaucho.at/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/El+Gaucho+Im+Josefsbad,+Josefsplatz+2,+Baden/@48.0063761,16.2328882",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": {
-        "lat": 48.0063761,
-        "lng": 16.2328882,
-        "source": "https://www.google.com/maps/search/El+Gaucho+Im+Josefsbad,+Josefsplatz+2,+Baden/@48.0063761,16.2328882",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "fc697bc4-ad6c-45f6-86b3-8a3ef10a1630",
-      "name": "El Gaucho Im Landhaus",
-      "nameEn": "El Gaucho Im Landhaus",
-      "address": "Landhausgasse 1",
-      "addressEn": "Landhausgasse 1",
-      "district": "Graz",
-      "cuisine": "扒房",
-      "website": "https://www.elgaucho.at/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/El+Gaucho+Im+Landhaus,+Landhausgasse+1,+Graz/@47.069904,15.4388634",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": {
-        "lat": 47.069904,
-        "lng": 15.4388634,
-        "source": "https://www.google.com/maps/search/El+Gaucho+Im+Landhaus,+Landhausgasse+1,+Graz/@47.069904,15.4388634",
-        "precision": "official-map-link"
-      }
-    },
-    {
       "id": "d5c679a8-7fe8-4c54-8a55-54900b4b0f94",
       "name": "Esszimmer",
       "nameEn": "Esszimmer",
@@ -7494,22 +7394,6 @@
       }
     },
     {
-      "id": "4fb9a582-d84a-4e4c-907f-4688014e6ad2",
-      "name": "Max Grillhouse",
-      "nameEn": "Max Grillhouse",
-      "address": "Schellinggasse 6",
-      "addressEn": "Schellinggasse 6",
-      "district": "Wien",
-      "cuisine": "扒房",
-      "website": "https://huthgastronomie.at/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Max+Grillhouse,+Schellinggasse+5,+Wien&query_place_id=ChIJ8y-F450HbUcR4X3e6Be4LqA",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": null
-    },
-    {
       "id": "606a107e-5cb9-413a-98da-407badd157eb",
       "name": "Mayer am Pfarrplatz",
       "nameEn": "Mayer am Pfarrplatz",
@@ -7527,27 +7411,6 @@
         "lat": 48.2550683,
         "lng": 16.3588903,
         "source": "https://www.google.com/maps/search/Mayer+am+Pfarrplatz,+Pfarrplatz+2,+Wien/@48.2550683,16.3588903",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "6251217b-423d-452c-bcf7-b61f131065f4",
-      "name": "Mayer's Restaurant",
-      "nameEn": "Mayer's Restaurant",
-      "address": "Hofmannsthalstraße 10",
-      "addressEn": "Hofmannsthalstraße 10",
-      "district": "Zell am See",
-      "cuisine": "高級餐廳",
-      "website": "https://www.schloss-prielau.at/mayers-restaurant/",
-      "phone": "+43 6542 72 9110",
-      "googleMapsUrl": "https://www.google.com/maps/search/Mayer%27s+Restaurant,+Hofmannsthalstra%C3%9Fe+10,+Zell+am+See/@47.3425886,12.8057478",
-      "isInHotel": true,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": {
-        "lat": 47.3425886,
-        "lng": 12.8057478,
-        "source": "https://www.google.com/maps/search/Mayer%27s+Restaurant,+Hofmannsthalstra%C3%9Fe+10,+Zell+am+See/@47.3425886,12.8057478",
         "precision": "official-map-link"
       }
     },
@@ -7611,27 +7474,6 @@
         "lat": 47.7659316,
         "lng": 13.367918,
         "source": "https://www.google.com/maps/search/Papageno,+Ischlerstra%C3%9Fe+16,+Stankt+Gilgen/@47.7659316,13.367918",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "f0047a89-da60-4458-bf30-0c7d21cbd03a",
-      "name": "Paul & Vitos",
-      "nameEn": "Paul & Vitos",
-      "address": "Petersplatz 11",
-      "addressEn": "Petersplatz 11",
-      "district": "Wien",
-      "cuisine": "國際菜式",
-      "website": "https://paulundvitos.wien/",
-      "phone": "+43 1 53 23 766",
-      "googleMapsUrl": "https://www.google.com/maps/search/Paul+%26+Vitos,+Petersplatz+11,+Wien/@48.2092942,16.3703921",
-      "isInHotel": false,
-      "isNew": true,
-      "region": "AT",
-      "coordinates": {
-        "lat": 48.2092942,
-        "lng": 16.3703921,
-        "source": "https://www.google.com/maps/search/Paul+%26+Vitos,+Petersplatz+11,+Wien/@48.2092942,16.3703921",
         "precision": "official-map-link"
       }
     },
@@ -7841,27 +7683,6 @@
       }
     },
     {
-      "id": "4a56aa76-448e-4d71-9940-6b987d3048ab",
-      "name": "Restaurant Fat George",
-      "nameEn": "Restaurant Fat George",
-      "address": "Gartenheimstraße 1",
-      "addressEn": "Gartenheimstraße 1",
-      "district": "Wien",
-      "cuisine": "奧地利菜",
-      "website": "https://www.fatgeorgerestaurant.com/",
-      "phone": "0043 660 6254163",
-      "googleMapsUrl": "https://www.google.com/maps/search/Restaurant+Fat+George,+Gartenheimstra%C3%9Fe+1,+Wien/@48.2148087,16.5249096",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": {
-        "lat": 48.2148087,
-        "lng": 16.5249096,
-        "source": "https://www.google.com/maps/search/Restaurant+Fat+George,+Gartenheimstra%C3%9Fe+1,+Wien/@48.2148087,16.5249096",
-        "precision": "official-map-link"
-      }
-    },
-    {
       "id": "f230a94d-8553-48df-b7fb-960cc83df42c",
       "name": "Restaurant GENUSSTREFFPUNKT",
       "nameEn": "Restaurant GENUSSTREFFPUNKT",
@@ -8063,27 +7884,6 @@
         "lat": 47.133503,
         "lng": 13.67856,
         "source": "https://www.google.com/maps/search/Restaurant+Mesnerhaus,+Markt+56,+Mauterndorf/@47.133503,13.67856",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "2dfd5340-9155-4442-80bd-88e4bf1b89f1",
-      "name": "Restaurant Obauer",
-      "nameEn": "Restaurant Obauer",
-      "address": "Reihnstraße 67",
-      "addressEn": "Reihnstraße 67",
-      "district": "Werfen",
-      "cuisine": "高級餐廳",
-      "website": "https://obauer.com/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Restaurant+Obauer,+Reihnstra%C3%9Fe+67,+Werfen/@47.475372,13.1901365",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "AT",
-      "coordinates": {
-        "lat": 47.475372,
-        "lng": 13.1901365,
-        "source": "https://www.google.com/maps/search/Restaurant+Obauer,+Reihnstra%C3%9Fe+67,+Werfen/@47.475372,13.1901365",
         "precision": "official-map-link"
       }
     },
@@ -18770,22 +18570,6 @@
       }
     },
     {
-      "id": "c9aa1e2d-faa6-4dcf-a1a7-a0db4f7e91e4",
-      "name": "El Chiringuito De Cala Gracioneta",
-      "nameEn": "El Chiringuito De Cala Gracioneta",
-      "address": "C/ Algarb, 8 - 3º 1ª",
-      "addressEn": "C/ Algarb, 8 - 3º 1ª",
-      "district": "Ibiza",
-      "cuisine": "地中海菜式",
-      "website": "http://www.calagracioneta.com",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=El+Chiringuito+De+Cala+Gracioneta,+C%2F+Algarb%2C+8+-+3%C2%BA+1%C2%AA,+Ibiza+Balearic+Islands%2C+Espa%C3%B1a&query_place_id=ChIJ-93uLgg2mRIRp243olEytTg",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "ES",
-      "coordinates": null
-    },
-    {
       "id": "4d927230-476d-4d17-a411-704f4af2b2bd",
       "name": "El Gran Asador Lecanda",
       "nameEn": "El Gran Asador Lecanda",
@@ -19504,27 +19288,6 @@
         "lat": 52.4807016,
         "lng": -1.9015186,
         "source": "https://www.google.com/maps/search/24+Stories,+103+Colmore+Row,+Birmingham/@52.4807016,-1.9015186",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "8bd38c8d-0eca-4696-864b-e5110a45c76c",
-      "name": "670 grams",
-      "nameEn": "670 grams",
-      "address": "4 Gibb St, Deritend",
-      "addressEn": "4 Gibb St, Deritend",
-      "district": "Birmingham",
-      "cuisine": "現代歐陸菜",
-      "website": "https://670grams.com",
-      "phone": "+44 7304 071289",
-      "googleMapsUrl": "https://www.google.com/maps/search/670+grams,+4+Gibb+St%2C+Deritend,+Birmingham/@52.4750741,-1.8839347",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "GB",
-      "coordinates": {
-        "lat": 52.4750741,
-        "lng": -1.8839347,
-        "source": "https://www.google.com/maps/search/670+grams,+4+Gibb+St%2C+Deritend,+Birmingham/@52.4750741,-1.8839347",
         "precision": "official-map-link"
       }
     },
@@ -20350,27 +20113,6 @@
       }
     },
     {
-      "id": "88ccd9ab-0f4c-4639-bb30-fdae6a6ec7d9",
-      "name": "Fish Market",
-      "nameEn": "Fish Market",
-      "address": "16B New Street",
-      "addressEn": "16B New Street",
-      "district": "London",
-      "cuisine": "海鮮",
-      "website": "https://www.fishmarket-restaurant.co.uk/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Fish+Market,+16B+New+Street,+London/@51.5172816,-0.0798414",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "GB",
-      "coordinates": {
-        "lat": 51.5172816,
-        "lng": -0.0798414,
-        "source": "https://www.google.com/maps/search/Fish+Market,+16B+New+Street,+London/@51.5172816,-0.0798414",
-        "precision": "official-map-link"
-      }
-    },
-    {
       "id": "7c4df566-8cae-4286-82a6-f25deba9573d",
       "name": "Fiume",
       "nameEn": "Fiume",
@@ -20541,27 +20283,6 @@
         "lat": 51.5123761,
         "lng": -0.1510207,
         "source": "https://www.google.com/maps/search/Gordon+Ramsay+Bar+%26+Grill+Mayfair,+10-13+Grosvenor+Square,+London/@51.5123761,-0.1510207",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "898ce30b-1ccb-4946-8368-434f7bb399b2",
-      "name": "Gordon Ramsay Bar & Grill Park Walk",
-      "nameEn": "Gordon Ramsay Bar & Grill Park Walk",
-      "address": "11 Park Walk, Chelsea",
-      "addressEn": "11 Park Walk, Chelsea",
-      "district": "London",
-      "cuisine": "燒烤扒房",
-      "website": "https://www.gordonramsayrestaurants.com/gordon-ramsay-bar-grill/park-walk/book-a-table/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Gordon+Ramsay+Bar+%26+Grill+Park+Walk,+11+Park+Walk%2C+Chelsea,+London/@51.4859823,-0.1798695",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "GB",
-      "coordinates": {
-        "lat": 51.4859823,
-        "lng": -0.1798695,
-        "source": "https://www.google.com/maps/search/Gordon+Ramsay+Bar+%26+Grill+Park+Walk,+11+Park+Walk%2C+Chelsea,+London/@51.4859823,-0.1798695",
         "precision": "official-map-link"
       }
     },
@@ -20971,48 +20692,6 @@
       "coordinates": null
     },
     {
-      "id": "efb5b9f4-9c7d-4da8-9993-e8c9158dfad6",
-      "name": "Margot Restaurant",
-      "nameEn": "Margot Restaurant",
-      "address": "45 Great Queen Street, Covent Garden",
-      "addressEn": "45 Great Queen Street, Covent Garden",
-      "district": "London",
-      "cuisine": "意大利菜",
-      "website": "https://www.margotrestaurant.com/reserve",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Margot+Restaurant,+45+Great+Queen+Street%2C+Covent+Garden,+London/@51.5146999,-0.1217227",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "GB",
-      "coordinates": {
-        "lat": 51.5146999,
-        "lng": -0.1217227,
-        "source": "https://www.google.com/maps/search/Margot+Restaurant,+45+Great+Queen+Street%2C+Covent+Garden,+London/@51.5146999,-0.1217227",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "c964bfa9-294e-40b4-b974-9d337641cce2",
-      "name": "New Street Grill",
-      "nameEn": "New Street Grill",
-      "address": "16A New Street",
-      "addressEn": "16A New Street",
-      "district": "London",
-      "cuisine": "燒烤扒房",
-      "website": "https://www.newstreetgrill.co.uk/book-a-table/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/New+Street+Grill,+16A+New+Street,+London/@51.5173256,-0.0801449",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "GB",
-      "coordinates": {
-        "lat": 51.5173256,
-        "lng": -0.0801449,
-        "source": "https://www.google.com/maps/search/New+Street+Grill,+16A+New+Street,+London/@51.5173256,-0.0801449",
-        "precision": "official-map-link"
-      }
-    },
-    {
       "id": "4ec35eaa-d0b1-483c-91c8-196987cd7897",
       "name": "Nobu London",
       "nameEn": "Nobu London",
@@ -21414,27 +21093,6 @@
         "lat": 51.5055575,
         "lng": -0.1500168,
         "source": "https://www.google.com/maps/search/Shanghai+Me+London,+22+Park+Lane%2C,+London/@51.5055575,-0.1500168",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "3f24c16c-eb1c-4a00-9385-e0d82565f5a9",
-      "name": "Simpsons",
-      "nameEn": "Simpsons",
-      "address": "20 Highfield Road, Edgbaston",
-      "addressEn": "20 Highfield Road, Edgbaston",
-      "district": "Birmingham",
-      "cuisine": "英國菜",
-      "website": "https://www.simpsonsrestaurant.co.uk/reservation",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Simpsons,+20+Highfield+Road%2C+Edgbaston,+Birmingham/@52.468337,-1.922959",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "GB",
-      "coordinates": {
-        "lat": 52.468337,
-        "lng": -1.922959,
-        "source": "https://www.google.com/maps/search/Simpsons,+20+Highfield+Road%2C+Edgbaston,+Birmingham/@52.468337,-1.922959",
         "precision": "official-map-link"
       }
     },
@@ -22861,20 +22519,20 @@
       "id": "7c2963ba-641b-4a49-b32b-9e4ac102e050",
       "name": "Bouillon Bilk",
       "nameEn": "Bouillon Bilk",
-      "address": "1595 Boul. Saint-Laurent",
-      "addressEn": "1595 Boul. Saint-Laurent",
+      "address": "22 Rue Sainte-Catherine E",
+      "addressEn": "22 Rue Sainte-Catherine E",
       "district": "Montréal",
       "cuisine": "法國菜",
       "website": "https://www.bouillonbilk.com/",
       "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Bouillon+Bilk,+1595+Boul.+Saint-Laurent,+Montr%C3%A9al/@45.511045,-73.565824",
+      "googleMapsUrl": "https://www.google.com/maps/search/Bouillon+Bilk,+22+Rue+Sainte-Catherine+E,+Montr%C3%A9al/@45.511045,-73.565824",
       "isInHotel": false,
       "isNew": false,
       "region": "CA",
       "coordinates": {
         "lat": 45.511045,
         "lng": -73.565824,
-        "source": "https://www.google.com/maps/search/Bouillon+Bilk,+1595+Boul.+Saint-Laurent,+Montr%C3%A9al/@45.511045,-73.565824",
+        "source": "https://www.google.com/maps/search/Bouillon+Bilk,+22+Rue+Sainte-Catherine+E,+Montr%C3%A9al/@45.511045,-73.565824",
         "precision": "official-map-link"
       }
     },
@@ -22983,27 +22641,6 @@
       "isNew": false,
       "region": "CA",
       "coordinates": null
-    },
-    {
-      "id": "41185347-678b-4f5d-a35f-eabdc698ec7a",
-      "name": "Bündok",
-      "nameEn": "Bündok",
-      "address": "10228 104 St NW",
-      "addressEn": "10228 104 St NW",
-      "district": "Edmonton",
-      "cuisine": "加拿大菜",
-      "website": "http://www.bundokyeg.com/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/B%C3%BCndok,+10228+104+St+NW,+Edmonton/@53.5436553,-113.4994636",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "CA",
-      "coordinates": {
-        "lat": 53.5436553,
-        "lng": -113.4994636,
-        "source": "https://www.google.com/maps/search/B%C3%BCndok,+10228+104+St+NW,+Edmonton/@53.5436553,-113.4994636",
-        "precision": "official-map-link"
-      }
     },
     {
       "id": "c6ed3ae1-ccf0-4090-b611-bf17ee2db5ce",
@@ -23685,27 +23322,6 @@
       }
     },
     {
-      "id": "60a7c384-4311-4124-8607-54902130ec02",
-      "name": "Elephant",
-      "nameEn": "Elephant",
-      "address": "1879 Powell St",
-      "addressEn": "1879 Powell St",
-      "district": "Vancouver",
-      "cuisine": "加拿大菜",
-      "website": "https://www.elephantinvancouver.com/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Elephant,+1879+Powell+St,+Vancouver/@49.2848614,-123.0660498",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "CA",
-      "coordinates": {
-        "lat": 49.2848614,
-        "lng": -123.0660498,
-        "source": "https://www.google.com/maps/search/Elephant,+1879+Powell+St,+Vancouver/@49.2848614,-123.0660498",
-        "precision": "official-map-link"
-      }
-    },
-    {
       "id": "8e5a5e9b-390d-420e-bacf-a66cf1e53bc9",
       "name": "Elisa",
       "nameEn": "Elisa",
@@ -24157,27 +23773,6 @@
       "isNew": false,
       "region": "CA",
       "coordinates": null
-    },
-    {
-      "id": "c6f30e1b-8211-44c4-af33-ba03b5e40a08",
-      "name": "JinBar",
-      "nameEn": "JinBar",
-      "address": "24 4 St NE",
-      "addressEn": "24 4 St NE",
-      "district": "Calgary",
-      "cuisine": "韓國菜",
-      "website": "https://jinbar.ca/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/JinBar,+24+4+St+NE,+Calgary/@51.0520695,-114.0514524",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "CA",
-      "coordinates": {
-        "lat": 51.0520695,
-        "lng": -114.0514524,
-        "source": "https://www.google.com/maps/search/JinBar,+24+4+St+NE,+Calgary/@51.0520695,-114.0514524",
-        "precision": "official-map-link"
-      }
     },
     {
       "id": "fd1b82c2-2b6b-485b-9766-ce02746cc6d4",
@@ -25481,20 +25076,20 @@
       "id": "35d78dce-70e9-4284-a0f3-6974766b7461",
       "name": "Olia Ristorante",
       "nameEn": "Olia Ristorante",
-      "address": "10349 Jasper Ave",
-      "addressEn": "10349 Jasper Ave",
+      "address": "12016 Jasper Ave",
+      "addressEn": "12016 Jasper Ave",
       "district": "Edmonton",
       "cuisine": "意大利菜",
       "website": "https://corso32group.com/uccellino/",
       "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Olia+Ristorante,+10349+Jasper+Ave,+Edmonton/@53.5407475,-113.4987987",
+      "googleMapsUrl": "https://www.google.com/maps/search/Olia+Ristorante,+12016+Jasper+Ave,+Edmonton/@53.5407475,-113.4987987",
       "isInHotel": false,
       "isNew": false,
       "region": "CA",
       "coordinates": {
         "lat": 53.5407475,
         "lng": -113.4987987,
-        "source": "https://www.google.com/maps/search/Olia+Ristorante,+10349+Jasper+Ave,+Edmonton/@53.5407475,-113.4987987",
+        "source": "https://www.google.com/maps/search/Olia+Ristorante,+12016+Jasper+Ave,+Edmonton/@53.5407475,-113.4987987",
         "precision": "official-map-link"
       }
     },
@@ -25790,27 +25385,6 @@
         "lat": 51.037946,
         "lng": -114.0689206,
         "source": "https://www.google.com/maps/search/Pigeonhole,+306+17th+Avenue+SW,+Calgary/@51.037946,-114.0689206",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "c7fefb70-cae8-4d92-b339-6f8f5bdb85e7",
-      "name": "Pilgrimme",
-      "nameEn": "Pilgrimme",
-      "address": "2806 Montague Rd",
-      "addressEn": "2806 Montague Rd",
-      "district": "Galiano Island",
-      "cuisine": "加拿大菜",
-      "website": "http://www.pilgrimme.ca/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/Pilgrimme,+2806+Montague+Rd,+Galiano+Island/@48.8907643,-123.384351",
-      "isInHotel": false,
-      "isNew": false,
-      "region": "CA",
-      "coordinates": {
-        "lat": 48.8907643,
-        "lng": -123.384351,
-        "source": "https://www.google.com/maps/search/Pilgrimme,+2806+Montague+Rd,+Galiano+Island/@48.8907643,-123.384351",
         "precision": "official-map-link"
       }
     },
@@ -26811,41 +26385,20 @@
       "id": "6f9df4e7-a59d-4186-b90e-4d40d410c6f7",
       "name": "The Pine",
       "nameEn": "The Pine",
-      "address": "203 Hurontario St",
-      "addressEn": "203 Hurontario St",
-      "district": "Collingwood",
+      "address": "7535 County Rd 9",
+      "addressEn": "7535 County Rd 9",
+      "district": "Creemore",
       "cuisine": "加拿大菜",
       "website": "https://www.thepinecollingwood.ca/",
       "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/The+Pine,+203+Hurontario+St,+Collingwood/@44.497879,-80.2161866",
+      "googleMapsUrl": "https://www.google.com/maps/search/The+Pine,+7535+County+Rd+9,+Creemore/@44.497879,-80.2161866",
       "isInHotel": false,
       "isNew": false,
       "region": "CA",
       "coordinates": {
         "lat": 44.497879,
         "lng": -80.2161866,
-        "source": "https://www.google.com/maps/search/The+Pine,+203+Hurontario+St,+Collingwood/@44.497879,-80.2161866",
-        "precision": "official-map-link"
-      }
-    },
-    {
-      "id": "9ddaf940-f5e3-4463-978b-0caf1866c7b8",
-      "name": "The Raven Room",
-      "nameEn": "The Raven Room",
-      "address": "4299 Blackcomb Way",
-      "addressEn": "4299 Blackcomb Way",
-      "district": "Whistler",
-      "cuisine": "雞尾酒吧",
-      "website": "https://www.theravenroom.ca/",
-      "phone": "",
-      "googleMapsUrl": "https://www.google.com/maps/search/The+Raven+Room,+4299+Blackcomb+Way,+Whistler/@50.1158708,-122.9540173",
-      "isInHotel": true,
-      "isNew": false,
-      "region": "CA",
-      "coordinates": {
-        "lat": 50.1158708,
-        "lng": -122.9540173,
-        "source": "https://www.google.com/maps/search/The+Raven+Room,+4299+Blackcomb+Way,+Whistler/@50.1158708,-122.9540173",
+        "source": "https://www.google.com/maps/search/The+Pine,+7535+County+Rd+9,+Creemore/@44.497879,-80.2161866",
         "precision": "official-map-link"
       }
     },

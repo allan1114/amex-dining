@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeUrl, parseSnapshot, hasCoordinates, snapshotAgeDays, isStale, STALE_DAYS, isRegion, REGION_LABELS, REGION_GROUPS, SUPPORTED_REGIONS, mergeSnapshots, type Restaurant, type Snapshot } from './model';
+import { safeUrl, parseSnapshot, hasCoordinates, snapshotAgeDays, isStale, STALE_DAYS, isRegion, REGION_LABELS, REGION_GROUPS, SUPPORTED_REGIONS, mergeSnapshots, sameRestaurant, type Restaurant, type Snapshot } from './model';
 
 describe('external URLs', () => {
   it('allows only absolute http(s) without credentials', () => {
@@ -94,5 +94,19 @@ describe('mergeSnapshots (DiningCity layer)', () => {
   it('returns the base unchanged when DiningCity failed to load', () => {
     const base = snap([row('a', 'A')]);
     expect(mergeSnapshots(base, null)).toBe(base);
+  });
+});
+
+describe('sameRestaurant (cross-list duplicates)', () => {
+  const at = (lat: number, lng: number) => ({ lat, lng });
+  const r = (name: string, nameEn: string | undefined, c: { lat: number; lng: number } | null): Restaurant => ({ id: name, name, nameEn, address: '', region: 'HK', coordinates: c });
+  it('matches hotel-suffixed and punctuation variants in the same place', () => {
+    expect(sameRestaurant(r('夏宮', 'Summer Palace', at(22.2772, 114.1644)), r('夏宮 - 港島香格里拉', 'Summer Palace - Island Shangri-La', at(22.2772, 114.1646)))).toBe(true);
+    expect(sameRestaurant(r('灘萬日本料理 (港島香格里拉)', 'Nadaman (Island Shangri-la)', null), r('灘萬日本料理 - 港島香格里拉', 'Nadaman - Island Shangri-La', null))).toBe(true);
+    expect(sameRestaurant(r('The Steakhouse', 'The Steakhouse', at(22.2934, 114.1739)), r('The Steak House - 香港麗晶酒店', 'The Steak House, Regent Hong Kong', at(22.2934, 114.1740)))).toBe(true);
+  });
+  it('does not merge different restaurants in the same building, or same-ish names far apart', () => {
+    expect(sameRestaurant(r('Grissini', 'Grissini', at(22.2814, 114.1721)), r('茶園 - 香港君悅酒店', 'Tiffin - Grand Hyatt Hong Kong', at(22.2814, 114.1721)))).toBe(false);
+    expect(sameRestaurant(r('龍點心', 'Dragon Dim Sum', at(22.28, 114.15)), r('龍點心 (沙田)', 'Dragon Dim Sum (Sha Tin)', at(22.38, 114.19)))).toBe(false);
   });
 });
