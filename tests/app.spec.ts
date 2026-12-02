@@ -322,3 +322,23 @@ test("DiningCity restaurants join the map with their promotion labelled", async 
   await page.getByLabel("優惠計劃").selectOption("featured");
   await expect(page.locator(".restaurant-button .promo-featured").first()).toBeVisible();
 });
+
+test("stars shortlist restaurants and offers and survive a reload", async ({ page }) => {
+  await withoutDiningCity(page);
+  await page.goto("/");
+  const rows = page.locator(".list-panel li");
+  const second = await rows.nth(1).locator(".restaurant-name").innerText();
+  await rows.nth(1).getByRole("button", { name: "加星" }).click();
+  await page.getByRole("button", { name: /只看已加星/ }).click();
+  await expect(page.locator(".restaurant-button")).toHaveCount(1);
+  await expect(page.locator(".list-panel .restaurant-name")).toHaveText(second);
+  const offer = page.locator("#offers .offer-grid li").first();
+  await offer.getByRole("button", { name: "加星" }).click();
+  await page.reload();
+  await page.getByRole("button", { name: /只看已加星 \(1\)/ }).click();
+  await expect(page.locator(".restaurant-button")).toHaveCount(1);
+  await page.locator("#offers").getByRole("button", { name: /已加星 \(1\)/ }).click();
+  await expect(page.locator("#offers .offer-grid li")).toHaveCount(1);
+  await page.locator("#offers .offer-grid li").getByRole("button", { name: "取消星星" }).click();
+  await expect(page.locator("#offers .offers-empty")).toContainText("未有加星的優惠");
+});

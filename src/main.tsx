@@ -30,6 +30,7 @@ import "leaflet/dist/leaflet.css";
 import "./style.css";
 import { ClusteredPins } from "./ClusteredPins";
 import { Offers } from "./Offers";
+import { StarButton, useStarred, type Starred } from "./starred";
 import {
   EMPTY_FILTERS,
   filterRestaurants,
@@ -99,6 +100,11 @@ const copy = {
     allCuisines: "所有菜式",
     promotion: "優惠計劃",
     allPromotions: "所有優惠計劃",
+    starOnly: "只看已加星",
+    star: "加星",
+    unstar: "取消星星",
+    noStarred: "未有加星的餐廳",
+    noStarredHelp: "喺餐廳名單或地圖撳 ☆ 加星，之後可以喺呢度慢慢揀。",
     scope: "範圍",
     scopeLabel: "本地或海外",
     local: "本地（香港）",
@@ -179,6 +185,11 @@ const copy = {
     allCuisines: "All cuisines",
     promotion: "Promotion",
     allPromotions: "All promotions",
+    starOnly: "Starred only",
+    star: "Star",
+    unstar: "Unstar",
+    noStarred: "No starred restaurants yet",
+    noStarredHelp: "Tap ☆ on a restaurant in the list or on the map to shortlist it here.",
     scope: "Scope",
     scopeLabel: "Local or overseas",
     local: "Local (Hong Kong)",
@@ -257,7 +268,8 @@ function PromotionTags({ r, language }: { r: Restaurant; language: Language }) {
     </>
   );
 }
-function Details({ r, language }: { r: Restaurant; language: Language }) {
+function Details({ r, language, stars }: { r: Restaurant; language: Language; stars: Starred }) {
+  const key = `r:${r.id}`;
   const phone = r.phone?.replace(/[\s().-]/g, "");
   const english = language === "en";
   return (
@@ -266,7 +278,10 @@ function Details({ r, language }: { r: Restaurant; language: Language }) {
         {r.district || (english ? "Hong Kong" : "香港")} ·{" "}
         {r.cuisine || (english ? "Dining benefit" : "餐飲禮遇")}
       </p>
-      <h3>{english ? r.nameEn || r.name : r.name}</h3>
+      <div className="details-title">
+        <h3>{english ? r.nameEn || r.name : r.name}</h3>
+        <StarButton on={stars.starred.has(key)} onToggle={() => stars.toggle(key)} label={stars.starred.has(key) ? copy[language].unstar : copy[language].star} />
+      </div>
       <PromotionTags r={r} language={language} />
       {!english && r.nameEn && r.nameEn !== r.name && (
         <p className="english">{r.nameEn}</p>
@@ -412,13 +427,22 @@ function App() {
       );
   }, [data]);
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS);
+  const stars = useStarred();
+  const [starOnly, setStarOnly] = useState(false);
   const presentRegions = useMemo(
     () => availableRegions(data?.restaurants ?? []),
     [data],
   );
   const visible = useMemo(
-    () => filterRestaurants(data?.restaurants ?? [], filters),
-    [data, filters],
+    () =>
+      filterRestaurants(data?.restaurants ?? [], filters).filter(
+        (r) => !starOnly || stars.starred.has(`r:${r.id}`),
+      ),
+    [data, filters, starOnly, stars.starred],
+  );
+  const starCount = useMemo(
+    () => (data?.restaurants ?? []).filter((r) => stars.starred.has(`r:${r.id}`)).length,
+    [data, stars.starred],
   );
   const mapped = useMemo(() => visible.filter(hasCoordinates), [visible]);
   const optionRows = useMemo(
@@ -454,6 +478,7 @@ function App() {
   }
   function clearFilters() {
     updateFilters(EMPTY_FILTERS);
+    setStarOnly(false);
     setReset((n) => n + 1);
   }
 
@@ -670,6 +695,17 @@ function App() {
                 </label>
               )}
               <button
+                type="button"
+                className="star-filter"
+                aria-pressed={starOnly}
+                onClick={() => {
+                  setStarOnly(!starOnly);
+                  setSelected(null);
+                }}
+              >
+                ★ {t.starOnly} ({starCount})
+              </button>
+              <button
                 className="clear-filters"
                 onClick={clearFilters}
                 disabled={
@@ -677,6 +713,7 @@ function App() {
                   !filters.district &&
                   !filters.cuisine &&
                   !filters.promotion &&
+                  !starOnly &&
                   filters.scope === "local" &&
                   !filters.region
                 }
@@ -772,16 +809,21 @@ function App() {
                           ↗
                         </span>
                       </button>
+                      <StarButton
+                        on={stars.starred.has(`r:${r.id}`)}
+                        onToggle={() => stars.toggle(`r:${r.id}`)}
+                        label={stars.starred.has(`r:${r.id}`) ? t.unstar : t.star}
+                      />
                       {selected === r.id && !hasCoordinates(r) && (
-                        <Details r={r} language={language} />
+                        <Details r={r} language={language} stars={stars} />
                       )}
                     </li>
                   ))}
                 </ul>
                 {visible.length === 0 && (
                   <div className="empty">
-                    <h3>{t.noResults}</h3>
-                    <p>{t.tryOther}</p>
+                    <h3>{starOnly && starCount === 0 ? t.noStarred : t.noResults}</h3>
+                    <p>{starOnly && starCount === 0 ? t.noStarredHelp : t.tryOther}</p>
                     <button onClick={clearFilters}>{t.showAll}</button>
                   </div>
                 )}
@@ -832,7 +874,7 @@ function App() {
                     selected={selected}
                     revision={revision}
                     onSelect={select}
-                    details={(r) => <Details r={r} language={language} />}
+                    details={(r) => <Details r={r} language={language} stars={stars} />}
                   />
                 </MapContainer>
                 {mapped.length === 0 && (
@@ -858,12 +900,12 @@ function App() {
                 aria-label={t.selected}
                 aria-live="polite"
               >
-                <Details r={active} language={language} />
+                <Details r={active} language={language} stars={stars} />
               </section>
             )}
           </>
         )}
-        <Offers language={language} />
+        <Offers language={language} stars={stars} />
         <footer>
           <div>
             <strong>{t.footerTitle}</strong>

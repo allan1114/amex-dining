@@ -1006,3 +1006,65 @@ footer > a {
   background: #ecebf5;
   color: #403a7a;
 }
+
+/* Stars: shortlist restaurants / offers on this device */
+.star {
+  border: 0;
+  background: transparent;
+  color: #b5aa8a;
+  font-size: 22px;
+  line-height: 1;
+  padding: 6px;
+  min-width: 36px;
+  min-height: 36px;
+}
+.star.on {
+  color: #c98a12;
+}
+.star:hover {
+  color: #c98a12;
+}
+.list-panel li {
+  position: relative;
+}
+.list-panel li > .star {
+  position: absolute;
+  right: 10px;
+  bottom: 14px;
+}
+.details-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.details-title .star {
+  flex: none;
+  margin-top: 2px;
+}
+.offer-grid li {
+  position: relative;
+}
+.offer-grid li > .star {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+}
+.offer-grid a .restaurant-name {
+  padding-right: 28px;
+}
+.star-filter {
+  height: 44px;
+  font-size: 12px;
+  padding: 0 14px;
+}
+.star-filter[aria-pressed="true"],
+.chip-star[aria-pressed="true"] {
+  background: #c98a12;
+  border-color: #c98a12;
+  color: #fff;
+}
+.offer-chips .chip-star {
+  color: #8a5d06;
+}
