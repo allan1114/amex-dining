@@ -1,6 +1,6 @@
 {
   "sourceUrl": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html",
-  "fetchedAt": "2026-12-02T13:45:06.311568+00:00",
+  "fetchedAt": "2026-12-03T21:49:49.906074+00:00",
   "regions": [
     "HK"
   ],
@@ -1425,28 +1425,6 @@
       "coordinates": {
         "lat": 22.2776086,
         "lng": 114.1847958,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
-    },
-    {
-      "id": "dc-13682",
-      "name": "樂聚廊 - 香港港麗酒店",
-      "nameEn": "Lobby Lounge - Conrad Hong Kong",
-      "address": "金鐘金鐘道88號太古廣場香港港麗酒店大堂",
-      "addressEn": "Lobby Level, Conrad Hong Kong, Pacific Place, 88 Queensway, Admiralty",
-      "district": "金鐘",
-      "cuisine": "歐陸菜",
-      "website": "https://partner.diningcity.asia/profile?program=amexdining2026&restaurant_id=13682&lang=zh-HK",
-      "phone": "852-28228891",
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E6%A8%82%E8%81%9A%E5%BB%8A%20-%20%E9%A6%99%E6%B8%AF%E6%B8%AF%E9%BA%97%E9%85%92%E5%BA%97%20%E9%87%91%E9%90%98%E9%87%91%E9%90%98%E9%81%9388%E8%99%9F%E5%A4%AA%E5%8F%A4%E5%BB%A3%E5%A0%B4%E9%A6%99%E6%B8%AF%E6%B8%AF%E9%BA%97%E9%85%92%E5%BA%97%E5%A4%A7%E5%A0%82",
-      "region": "HK",
-      "promotions": [
-        "year-round"
-      ],
-      "coordinates": {
-        "lat": 22.276815,
-        "lng": 114.165306,
         "source": "https://partner.diningcity.asia/",
         "precision": "diningcity"
       }
