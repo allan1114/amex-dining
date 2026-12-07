@@ -1,7 +1,7 @@
 {
   "sourceUrl": "https://www.americanexpress.com/zh-hk/benefits/diningbenefit/",
   "apiUrl": "https://dining-offers-prod.amex.r53.tuimedia.com/api/country/{region}/merchants?origin=hk",
-  "fetchedAt": "2026-12-02T11:31:17.870264+00:00",
+  "fetchedAt": "2026-12-07T11:35:40.615661+00:00",
   "regions": [
     "AT",
     "AU",
