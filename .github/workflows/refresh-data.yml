@@ -2,8 +2,8 @@ name: Refresh AMEX data
 # Weekly pull from the official AMEX dining API, published straight to main
 # (Vercel redeploys on push). Safety valves:
 # - fetch/test/build failure fails the job → GitHub emails the owner, live data untouched.
-# - if the restaurant count drops by more than MAX_DROP_PCT, nothing is published;
-#   a draft PR is opened instead for a human to check (guards against a broken/empty API).
+# - if the total drops by > 10% or any one region by > 20% (suspicious_drops in refresh.py),
+#   nothing is published; a draft PR is opened instead for a human to check.
 on:
   schedule:
     - cron: '17 2 * * 1' # Mondays 02:17 UTC (10:17 HKT)
@@ -12,8 +12,6 @@ permissions:
   contents: write
   pull-requests: write
 concurrency: refresh-data
-env:
-  MAX_DROP_PCT: 10
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -27,18 +25,14 @@ jobs:
       - name: Fetch fresh snapshot
         shell: bash # explicit = -eo pipefail, so a failed fetch isn't masked by tee
         run: |
-          count() { python3 -c "import json;print(len(json.load(open('public/data/restaurants.json'))['restaurants']))"; }
-          before=$(count)
           python3 scripts/refresh.py --all --write | tee refresh-summary.txt
-          after=$(count)
-          echo "Restaurants: $before -> $after"
-          if [ $(( (before - after) * 100 )) -gt $(( before * MAX_DROP_PCT )) ]; then
+          if grep '^SUSPICIOUS DROP' refresh-summary.txt; then
             echo "SAFE=false" >> "$GITHUB_ENV"
-            echo "::warning::Restaurant count dropped $before -> $after (> ${MAX_DROP_PCT}%). Opening a PR instead of publishing."
+            echo "::warning::Restaurant count dropped too much. Opening a PR instead of publishing."
           else
             echo "SAFE=true" >> "$GITHUB_ENV"
           fi
-          { echo "餐廳數目 $before → $after，跌幅超過 ${MAX_DROP_PCT}%，未有自動發佈。請確認 AMEX API 是否正常後再合併。"; echo; echo '```'; cat refresh-summary.txt; echo '```'; } > pr-body.md
+          { echo "餐廳數目大跌（總數超過 10% 或單一地區超過 20%），未有自動發佈。請確認 AMEX API 是否正常後再合併。"; echo; echo '```'; cat refresh-summary.txt; echo '```'; } > pr-body.md
       - run: python3 scripts/test_import.py
       - run: npm ci
       - run: npm test

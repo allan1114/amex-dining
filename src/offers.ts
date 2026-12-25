@@ -26,9 +26,6 @@ export function parseOffers(raw: unknown): OfferSnapshot {
   return { fetchedAt: d.fetchedAt, offers };
 }
 
-/** Today's date in Hong Kong as YYYY-MM-DD (offers end at HK midnight). */
-export const hkToday = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong' }).format(now);
-
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 export const SOON_DAYS = 14;
 export const endingSoon = (o: Offer, today: string) => !!o.validTo && daysBetween(today, o.validTo) <= SOON_DAYS;

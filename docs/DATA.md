@@ -20,7 +20,7 @@ MVP 1 為香港版，並非環球完整名單。餐廳參與資格完全以 AMEX
 - 無法可靠定位的新增餐廳保留在清單，座標為 null，絕不填入虛構座標或地區中心點。
 
 ## 更新
-每週一 `.github/workflows/refresh-data.yml` 自動抓取並直接發佈到 main（Vercel 自動部署）。抓取、測試或 build 失敗不會改動現有資料；餐廳數目跌幅超過 10% 時不發佈，改開 draft PR 待人手確認。新香港餐廳如無座標，仍會在名單顯示，需按下文人工補 override。
+每週一 `.github/workflows/refresh-data.yml` 自動抓取並直接發佈到 main（Vercel 自動部署）。抓取、測試或 build 失敗不會改動現有資料；餐廳總數跌超過 10%，或任何一個地區跌超過 20%（`scripts/refresh.py` 的 `suspicious_drops`）時不發佈，改開 draft PR 待人手確認。新香港餐廳如無座標，仍會在名單顯示，需按下文人工補 override。
 
 手動更新：
 ```sh
@@ -37,16 +37,17 @@ npm run build
 ## 美國運通卡優惠（offers.json）
 - 來源：[所有合資格美國運通卡](https://www.americanexpress.com/zh-hk/benefits/offers/all-eligible-american-express-cards/) 及 [香港餐饗優惠](https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html)。優惠卡片在靜態 HTML 中（AEM `<section>` → `<h4>` 標題、`<p>` 內容、`a.btncomp` 連結），類別取自前面最近的類別標題。
 - `scripts/import_offers.py`（只用 Python 標準庫）逐一讀取詳情頁的「優惠期」取得 `validFrom`／`validTo`，每頁之間停 0.5 秒。缺年份的完結日沿用開始日年份；找不到日期就留 null，網站顯示「優惠期見官網」。
-- 安全閥：解析少於 20 項或過半詳情頁失敗會直接報錯、不寫檔；`.github/workflows/refresh-offers.yml` 每日 06:43 HKT 執行，數目跌超過 50% 改開 draft PR；只有 `fetchedAt` 改變不會 commit。
+- 安全閥：解析少於 20 項或過半詳情頁失敗會直接報錯、不寫檔；`.github/workflows/refresh-offers.yml` 每日 06:43 HKT 執行，仍然有效的優惠數目跌超過 50% 改開 draft PR；只有 `fetchedAt` 改變不會 commit。
 - 不複製 AMEX 圖片。中國內地餐饗 PDF 只連結。
 - 手動更新：`python3 scripts/import_offers.py && python3 scripts/test_offers.py`
 
 ## 鼎食聚（DiningCity）餐廳（diningcity.json）
-- AMEX 頁面連去 `partner.diningcity.asia`（`program=amexdining2026` 精選／全年餐饗；`program=amexplatsaving2026` Gourmet Club 饗味日常，白金卡）。該網站本身呼叫公開 JSON：`https://partnerapi.diningcity.asia/{program}/regions/28/restaurants?page=N`（`total_pages` header 分頁，`lang: zh-HK`／`en` header 取中英文）。
-- `scripts/import_diningcity.py` 轉成與 restaurants.json 相同格式，加 `promotions`：`featured`（標籤「精選優惠」）、`year-round`（「全年優惠」）、`gourmet-club`；原有名單一律為 `dining-benefit`，即白金卡「環球餐饗禮遇」（官方優惠頁 global-dining-credit；diningbenefit 只是其參與餐廳名單）。座標用 DiningCity 提供的 lat/lng（`precision: diningcity`），超出香港範圍即留 null。電話 `00000000`（分店多）會清空。
+- AMEX 頁面連去 `partner.diningcity.asia`（`program=amexdining{年份}` 精選／全年餐饗；`program=amexplatsaving{年份}` Gourmet Club 饗味日常，白金卡）。該網站本身呼叫公開 JSON：`https://partnerapi.diningcity.asia/{program}/regions/28/restaurants?page=N`（`total_pages` header 分頁，`lang: zh-HK`／`en` header 取中英文）。
+- `scripts/import_diningcity.py` 轉成與 restaurants.json 相同格式，加 `promotions`：`featured`（標籤「精選優惠」）、`year-round`（「全年優惠」）、`gourmet-club`、`hk-dining`（未有標籤，即 AMEX 未公布屬精選或全年，網站中性顯示「香港餐饗優惠」）；原有名單一律為 `dining-benefit`，即白金卡「環球餐饗禮遇」（官方優惠頁 global-dining-credit；diningbenefit 只是其參與餐廳名單）。座標用 DiningCity 提供的 lat/lng（`precision: diningcity`），超出香港範圍即留 null。電話 `00000000`（分店多）會清空。
 - 連鎖店地址為「詳情請參閱餐廳分店地址」時，DiningCity 給的是佔位座標（多間疊在旺角同一點），一律不定位，只在名單顯示。
 - 前端合併兩個檔案：同一間香港餐廳（中英文名去標點後相同；或一個名包含另一個，例如「夏宮」與「夏宮 - 港島香格里拉」，而且兩點相距 150 米內）只顯示一個標記，並列出所有優惠計劃。diningcity.json 載入失敗時，原有名單照常顯示。
-- 安全閥：任一計劃少於 10 間或總數跌超過一半即報錯不寫檔；與優惠同一個每日 workflow 執行。
+- 年份：每日同時抓取今年（香港時間）及明年（未公布即 404，略過）的計劃，每行帶 `year`。網站只顯示當年的行，香港時間 1 月 1 日零時自動轉用新一年名單，毋須改程式或重新部署。`gourmet-club-extra.json` 的餐廳跟 AMEX 頁所連結的計劃年份。
+- 安全閥：今年任一計劃少於 10 間，或同一年份的行數跌超過一半，即報錯不寫檔。與優惠同一個每日 workflow，但分開兩個 job，一邊失敗不影響另一邊。
 
 ## 已知來源差異（2026-12-02 核對）
 - AMEX Gourmet Club 頁列出 56 間，DiningCity 亦 56 間，但名單不完全一樣：城中鴨子、美中‧鴨子、Penthouse、Louise（主餐廳）、Sepoy Mess 只見於 AMEX 頁；Shahrazad 只見於 DiningCity。

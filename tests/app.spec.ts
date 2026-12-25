@@ -17,6 +17,23 @@ const hkCount = snapshot.restaurants.filter(
 const diningCity = JSON.parse(
   readFileSync(new URL("../public/data/diningcity.json", import.meta.url), "utf8"),
 );
+// Promotions are tied to a calendar year, so these tests pin the browser clock and use
+// fixture offers: neither New Year nor the daily data refresh may turn them red.
+const TODAY = new Date("2026-12-20T04:00:00Z");
+const offer = (id: string, category: string, validTo: string) => ({
+  id, category, title: `Offer ${id}`, summary: "", url: `https://example.com/${id}`, validFrom: "2026-01-01", validTo,
+});
+async function withFixtureOffers(page: import("@playwright/test").Page) {
+  await page.clock.setFixedTime(TODAY);
+  await page.route("**/data/offers.json", (route) =>
+    route.fulfill({ json: { fetchedAt: "2026-12-20T00:00:00Z", offers: [
+      offer("dining", "飲食", "2026-12-31"),
+      offer("shopping", "購物", "2026-12-31"),
+      offer("travel", "旅遊", "2027-02-05"),
+      offer("expired", "購物", "2025-12-31"),
+    ] } }),
+  );
+}
 // Tests that count rows from restaurants.json run without the DiningCity layer
 // (which also proves the page still works when diningcity.json is unavailable).
 async function withoutDiningCity(page: import("@playwright/test").Page) {
@@ -295,35 +312,56 @@ test("language button switches the interface and remembers the choice", async ({
 });
 
 test('offers section lists live offers and filters by category', async ({ page }) => {
+  await withFixtureOffers(page);
   await page.goto('/');
   const offers = page.locator('#offers');
   await expect(offers.getByRole('heading', { name: '美國運通卡優惠' })).toBeVisible();
   const cards = offers.locator('.offer-grid li');
-  await expect(cards.first()).toBeVisible();
-  const total = await cards.count();
+  await expect(cards).toHaveCount(3); // the expired one is hidden
   await offers.getByRole('button', { name: '購物' }).click();
-  const shopping = await cards.count();
-  expect(shopping).toBeGreaterThan(0);
-  expect(shopping).toBeLessThan(total);
+  await expect(cards).toHaveCount(1);
   await offers.getByRole('searchbox').fill('zzzz-no-match');
   await expect(offers.getByText('找不到符合條件的優惠')).toBeVisible();
 });
 
 test("DiningCity restaurants join the map with their promotion labelled", async ({ page }) => {
+  // Earliest (= current) year in the committed file, so this follows the data across New Year.
+  const year = Math.min(...diningCity.restaurants.map((r: { year: number }) => r.year));
+  await page.clock.setFixedTime(new Date(`${year}-06-15T04:00:00Z`));
   await page.goto("/");
-  const gourmet = diningCity.restaurants.filter((r: { promotions: string[] }) =>
-    r.promotions.includes("gourmet-club"),
+  const gourmet = diningCity.restaurants.filter((r: { year: number; promotions: string[] }) =>
+    r.year === year && r.promotions.includes("gourmet-club"),
   );
   await page.getByLabel("優惠計劃").selectOption("gourmet-club");
   await expect(page.locator(".restaurant-button")).toHaveCount(gourmet.length);
   await expect(
     page.locator(".restaurant-button .promo-gourmet-club").first(),
   ).toHaveText("Gourmet Club 饗味日常（白金卡）");
-  await page.getByLabel("優惠計劃").selectOption("featured");
-  await expect(page.locator(".restaurant-button .promo-featured").first()).toBeVisible();
+});
+
+test("restaurant promotions switch to the new year at Hong Kong midnight", async ({ page }) => {
+  const row = (id: string, year: number, promotion: string) => ({
+    id, name: `${id} ${year}`, address: "Fixture", region: "HK", coordinates: null, year, promotions: [promotion],
+  });
+  await page.route("**/data/diningcity.json", (route) =>
+    route.fulfill({ json: { sourceUrl: "https://example.com/", fetchedAt: "2026-12-20T00:00:00Z", regions: ["HK"], restaurants: [
+      row("dc-1", 2026, "featured"), row("dc-2", 2026, "year-round"), row("dc-1", 2027, "hk-dining"),
+    ] } }),
+  );
+  const promotion = page.getByLabel("優惠計劃");
+  await page.clock.setFixedTime(new Date("2026-12-31T15:59:00Z"));
+  await page.goto("/");
+  await promotion.selectOption("featured");
+  await expect(page.locator(".list-panel .restaurant-name")).toHaveText(["dc-1 2026"]);
+  await page.clock.setFixedTime(new Date("2026-12-31T16:00:00Z"));
+  await page.reload();
+  await promotion.selectOption("hk-dining");
+  await expect(page.locator(".list-panel .restaurant-name")).toHaveText(["dc-1 2027"]);
+  await expect(promotion.locator('option[value="featured"]')).toHaveCount(0);
 });
 
 test("stars shortlist restaurants and offers and survive a reload", async ({ page }) => {
+  await withFixtureOffers(page);
   await withoutDiningCity(page);
   await page.goto("/");
   const rows = page.locator(".list-panel li");
@@ -353,6 +391,7 @@ test("stars shortlist restaurants and offers and survive a reload", async ({ pag
 test("share link carries the starred list to another browser", async ({ page, browser }, testInfo) => {
   test.skip(testInfo.project.name === "mobile", "clipboard permissions are desktop-only in Playwright; logic is the same");
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await withFixtureOffers(page);
   await withoutDiningCity(page);
   await page.goto("/");
   const share = page.getByRole("button", { name: /分享星星清單/ });
@@ -369,6 +408,7 @@ test("share link carries the starred list to another browser", async ({ page, br
 
   // A friend: fresh browser context, so no stars of their own.
   const friend = await (await browser.newContext()).newPage();
+  await withFixtureOffers(friend);
   await withoutDiningCity(friend);
   await friend.goto(url);
   await expect(friend.getByRole("status").filter({ hasText: "朋友分享咗 2 間餐廳、1 個優惠俾你" })).toBeVisible();

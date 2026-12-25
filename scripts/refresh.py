@@ -56,6 +56,14 @@ def diff(old_rows, new_rows):
                 changed.append({'id': rid, 'name': new_r['name'], 'region': new_r.get('region'), 'changes': diff_fields})
     return added, removed, changed
 
+def suspicious_drops(old_rows, new_rows, total_pct=10, region_pct=20):
+    """Drops too big to publish unreviewed. Per region as well as overall: Hong Kong losing
+    half its list moves the total by under 2%."""
+    from collections import Counter
+    old, new = (Counter(r.get('region') for r in rows) for rows in (old_rows, new_rows))
+    checks = [('ALL', len(old_rows), len(new_rows), total_pct)] + [(r, n, new[r], region_pct) for r, n in sorted(old.items())]
+    return [f'{name} {b} -> {a} (> {pct}%)' for name, b, a, pct in checks if (b - a) * 100 > b * pct]
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--region', default='HK')
@@ -93,6 +101,8 @@ def main():
         for c in changed[:10]:
             fields = ', '.join(c['changes'].keys())
             print(f'    * [{c["region"]}] {c["name"]}  ({fields})')
+    for d in suspicious_drops(old_rows, new_rows):
+        print(f'SUSPICIOUS DROP: {d}')  # refresh-data.yml opens a PR instead of publishing
     if args.write:
         # Merge fresh rows with existing rows from other regions.
         all_rows = [r for r in existing.get('restaurants', []) if r.get('region') not in regions]

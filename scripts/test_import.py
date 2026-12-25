@@ -1,4 +1,4 @@
-import importlib.util, pathlib, unittest, copy, json
+import importlib.util, pathlib, unittest, copy, json, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('importer', ROOT / 'scripts' / 'import_restaurants.py')
 assert spec is not None and spec.loader is not None
@@ -104,6 +104,17 @@ class ImportTests(unittest.TestCase):
             self.assertEqual(len(bbox), 4, f'bbox for {r} has wrong arity')
             self.assertLess(bbox[0], bbox[1])
             self.assertLess(bbox[2], bbox[3])
+
+class DropGuardTests(unittest.TestCase):
+    def test_one_region_halving_is_flagged_even_when_total_barely_moves(self):
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        from refresh import suspicious_drops
+        rows = lambda **n: [{'region': r} for r, k in n.items() for _ in range(k)]
+        old = rows(HK=50, FR=1475)
+        self.assertEqual(suspicious_drops(old, rows(HK=25, FR=1475)), ['HK 50 -> 25 (> 20%)'])
+        self.assertEqual(suspicious_drops(old, rows(FR=1475)), ['HK 50 -> 0 (> 20%)'])
+        self.assertEqual(suspicious_drops(old, rows(HK=45, FR=1460)), [])
+        self.assertEqual(suspicious_drops(old, rows(HK=50, FR=1300)), ['ALL 1525 -> 1350 (> 10%)'])
 
 if __name__ == '__main__':
     unittest.main()

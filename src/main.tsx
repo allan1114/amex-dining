@@ -411,7 +411,7 @@ function App() {
         signal: controller.signal,
       }).then((r) => {
         if (!r.ok) throw Error("load");
-        return r.json().then(parseSnapshot);
+        return r.json().then((raw) => parseSnapshot(raw));
       });
     // DiningCity is a bonus layer: if it fails, the main list still loads.
     Promise.all([
@@ -702,7 +702,7 @@ function App() {
                   }
                 >
                   <option value="">{t.allPromotions}</option>
-                  {PROMOTIONS.map((p) => (
+                  {PROMOTIONS.filter((p) => data.restaurants.some((r) => r.promotions?.includes(p))).map((p) => (
                     <option key={p} value={p}>
                       {PROMOTION_LABELS[language][p]}
                     </option>
