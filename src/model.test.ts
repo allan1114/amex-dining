@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { safeUrl, parseSnapshot, hasCoordinates, snapshotAgeDays, isStale, STALE_DAYS, isRegion, REGION_LABELS, REGION_GROUPS, SUPPORTED_REGIONS, mergeSnapshots, sameRestaurant, type Restaurant, type Snapshot } from './model';
+import { hkToday, safeUrl, parseSnapshot, hasCoordinates, snapshotAgeDays, isStale, STALE_DAYS, isRegion, REGION_LABELS, REGION_GROUPS, SUPPORTED_REGIONS, mergeSnapshots, sameRestaurant, type Restaurant, type Snapshot } from './model';
 
 describe('external URLs', () => {
   it('allows only absolute http(s) without credentials', () => {
@@ -44,6 +44,12 @@ describe('snapshot validation', () => {
     // parseSnapshot itself still requires the regions array; the legacy shape is
     // an invalid snapshot. This documents the contract.
     expect(() => parseSnapshot({ sourceUrl: 'https://example.com', fetchedAt: '2026-01-01T00:00:00Z', region: 'HK', restaurants: [] })).toThrow();
+  });
+  it('switches promotion years at Hong Kong New Year', () => {
+    const rows = [{ ...makeRow('a'), year: 2026 }, { ...makeRow('a'), year: 2027, name: 'Renewed' }, { ...makeRow('b'), year: 2026 }, makeRow('c')];
+    const names = (at: string) => parseSnapshot({ ...env, restaurants: rows }, hkToday(new Date(at))).restaurants.map((r) => `${r.id}:${r.year}`);
+    expect(names('2026-12-31T15:59:59Z')).toEqual(['a:2026', 'b:2026', 'c:undefined']);
+    expect(names('2026-12-31T16:00:00Z')).toEqual(['a:2027', 'c:undefined']);
   });
   it('never promotes missing or invalid coordinates', () => {
     expect(hasCoordinates({ coordinates: null })).toBe(false);

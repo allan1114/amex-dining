@@ -26,17 +26,19 @@ export function isRegion(value: unknown): value is Region {
   return typeof value === 'string' && (SUPPORTED_REGIONS as readonly string[]).includes(value);
 }
 /** Which AMEX promotion a restaurant belongs to. `dining-benefit` = the original restaurants.json list. */
-export const PROMOTIONS = ['dining-benefit', 'featured', 'year-round', 'gourmet-club'] as const;
+export const PROMOTIONS = ['dining-benefit', 'featured', 'year-round', 'hk-dining', 'gourmet-club'] as const;
 export type Promotion = typeof PROMOTIONS[number];
 export const PROMOTION_LABELS: Record<'zh' | 'en', Record<Promotion, string>> = {
-  zh: { 'dining-benefit': '環球餐饗禮遇（白金卡）', featured: '精選餐饗優惠', 'year-round': '全年餐饗優惠', 'gourmet-club': 'Gourmet Club 饗味日常（白金卡）' },
-  en: { 'dining-benefit': 'Global Dining Credit (Platinum)', featured: 'Featured Dining Offer', 'year-round': 'Year-round Dining Offer', 'gourmet-club': 'Gourmet Club (Platinum)' },
+  zh: { 'dining-benefit': '環球餐饗禮遇（白金卡）', featured: '精選餐饗優惠', 'year-round': '全年餐饗優惠', 'hk-dining': '香港餐饗優惠', 'gourmet-club': 'Gourmet Club 饗味日常（白金卡）' },
+  en: { 'dining-benefit': 'Global Dining Credit (Platinum)', featured: 'Featured Dining Offer', 'year-round': 'Year-round Dining Offer', 'hk-dining': 'Hong Kong Dining Offer', 'gourmet-club': 'Gourmet Club (Platinum)' },
 };
 export const PROMOTION_URLS: Record<Promotion, string> = {
   // restaurants.json is the participating list (AMEX_URL) of this offer page
   'dining-benefit': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/global-dining-credit/index.html',
   featured: 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html',
   'year-round': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html',
+  // DiningCity has the restaurant but not yet whether it is featured or year-round
+  'hk-dining': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html',
   'gourmet-club': 'https://www.americanexpress.com/zh-hk/benefits/offers/dining/gourmet-club/index.html',
 };
 const isPromotion = (v: unknown): v is Promotion => typeof v === 'string' && (PROMOTIONS as readonly string[]).includes(v);
@@ -54,6 +56,8 @@ export interface Restaurant {
   isInHotel?: boolean;
   isNew?: boolean;
   region: Region;
+  /** Calendar year the promotions run in (DiningCity rows); absent = not tied to a year. */
+  year?: number;
   promotions?: Promotion[];
   coordinates: null | { lat: number; lng: number; source?: string; precision?: string };
 }
@@ -87,7 +91,10 @@ export const STALE_DAYS = 60;
 export function isStale(fetchedAt: string, now: Date = new Date()): boolean {
   return snapshotAgeDays(fetchedAt, now) > STALE_DAYS;
 }
-export function parseSnapshot(raw: unknown): Snapshot {
+/** Today's date in Hong Kong as YYYY-MM-DD (offers end at HK midnight). */
+export const hkToday = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong' }).format(now);
+/** Rows of another promotion year are dropped, so lists switch over at HK New Year without a deploy. */
+export function parseSnapshot(raw: unknown, today = hkToday()): Snapshot {
   if (!raw || typeof raw !== 'object') throw new Error('Invalid snapshot');
   const d = raw as Snapshot;
   if (!safeUrl(d.sourceUrl) || typeof d.fetchedAt !== 'string' || !Number.isFinite(Date.parse(d.fetchedAt))) throw new Error('Invalid snapshot');
@@ -95,7 +102,8 @@ export function parseSnapshot(raw: unknown): Snapshot {
   if (regionList.length === 0) throw new Error('Invalid snapshot: regions missing or unsupported');
   if (!Array.isArray(d.restaurants)) throw new Error('Invalid snapshot');
   const ids = new Set<string>();
-  const restaurants = d.restaurants.map((r) => {
+  const thisYear = Number(today.slice(0, 4));
+  const restaurants = d.restaurants.filter((r) => r?.year == null || r.year === thisYear).map((r) => {
     if (!r || typeof r.id !== 'string' || !r.id || ids.has(r.id) || typeof r.name !== 'string' || !r.name || typeof r.address !== 'string') throw new Error('Invalid restaurant');
     ids.add(r.id);
     for (const key of ['nameEn', 'addressEn', 'district', 'cuisine', 'website', 'phone', 'googleMapsUrl'] as const) {

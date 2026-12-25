@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { endingSoon, filterOffers, hkToday, isNewOffer, parseOffers, type Offer } from './offers';
+import { endingSoon, filterOffers, isNewOffer, parseOffers, type Offer } from './offers';
+import { hkToday } from './model';
 
 const o = (id: string, extra: Partial<Offer> = {}): Offer => ({
   id, category: '飲食', title: id, summary: '', url: 'https://example.com/', validFrom: '2026-01-01', validTo: '2026-12-31', ...extra,

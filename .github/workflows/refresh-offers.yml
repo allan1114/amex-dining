@@ -1,11 +1,13 @@
 name: Refresh AMEX offers
 # Daily scrape of the AMEX HK offer pages (scripts/import_offers.py) and the
 # DiningCity Gourmet Club / 精選・全年餐饗 restaurant lists (scripts/import_diningcity.py), published
-# straight to main (Vercel redeploys on push). Safety valves:
-# - the importer refuses to write if it parses < MIN_OFFERS or most detail pages fail
-#   → job fails, GitHub emails the owner, live data untouched.
-# - if the offer count drops by more than MAX_DROP_PCT, nothing is published;
-#   a draft PR is opened instead for a human to check.
+# straight to main (Vercel redeploys on push). Each runs as its own job, so one source
+# breaking never holds back the other. Safety valves:
+# - each importer refuses to write when its source looks broken (too few rows, failed pages,
+#   a year's restaurants more than halving) → that job fails, GitHub emails the owner,
+#   live data untouched.
+# - if the number of offers still valid today drops by more than MAX_DROP_PCT, nothing is
+#   published; a draft PR is opened instead for a human to check.
 on:
   schedule:
     - cron: '43 22 * * *' # daily 22:43 UTC (06:43 HKT)
@@ -18,56 +20,60 @@ env:
   MAX_DROP_PCT: 50
 jobs:
   refresh:
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # both push to main
+      matrix:
+        source: [offers, diningcity]
+    name: refresh (${{ matrix.source }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      SOURCE: ${{ matrix.source }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-      - name: Fetch fresh offers
+      - name: Fetch fresh data
+        shell: bash # explicit = -eo pipefail, so a failed import is not masked by tee
+        run: python3 "scripts/import_$SOURCE.py" | tee refresh-summary.txt
+      - name: Check for a suspicious drop in offers
+        if: matrix.source == 'offers'
         shell: bash
         run: |
-          count() { python3 -c "import json;print(len(json.load(open('public/data/offers.json'))['offers']))"; }
-          before=$(count)
-          python3 scripts/import_offers.py | tee refresh-summary.txt
-          after=$(count)
-          echo "Offers: $before -> $after"
+          # Only offers valid today count, so year-end expiries being tidied away are not a "drop".
+          count() { TZ=Asia/Hong_Kong python3 -c "import json,sys,datetime;t=datetime.date.today().isoformat();print(sum((o['validTo'] or t)>=t for o in json.load(sys.stdin)['offers']))"; }
+          before=$(git show HEAD:public/data/offers.json | count)
+          after=$(count < public/data/offers.json)
+          echo "Valid offers: $before -> $after"
           if [ $(( (before - after) * 100 )) -gt $(( before * MAX_DROP_PCT )) ]; then
-            echo "SAFE=false" >> "$GITHUB_ENV"
+            echo "SUSPICIOUS=true" >> "$GITHUB_ENV"
             echo "::warning::Offer count dropped $before -> $after (> ${MAX_DROP_PCT}%). Opening a PR instead of publishing."
-          else
-            echo "SAFE=true" >> "$GITHUB_ENV"
           fi
-          { echo "優惠數目 $before → $after，跌幅超過 ${MAX_DROP_PCT}%，未有自動發佈。請確認 AMEX 頁面是否改版後再合併。"; echo; echo '```'; cat refresh-summary.txt; echo '```'; } > pr-body.md
-      - name: Fetch DiningCity restaurants
-        shell: bash # explicit = -eo pipefail, so a failed import is not masked by tee
-        run: python3 scripts/import_diningcity.py | tee -a refresh-summary.txt
-      - run: python3 scripts/test_offers.py
-      - run: python3 scripts/test_diningcity.py
+          { echo "有效優惠數目 $before → $after，跌幅超過 ${MAX_DROP_PCT}%，未有自動發佈。請確認 AMEX 頁面是否改版後再合併。"; echo; echo '```'; cat refresh-summary.txt; echo '```'; } > pr-body.md
+      - run: python3 "scripts/test_$SOURCE.py"
       - run: npm ci
       - run: npm test
       - run: npm run build
       - name: Publish to main
-        if: env.SAFE == 'true'
+        if: env.SUSPICIOUS != 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/offers.json public/data/diningcity.json
-          # fetchedAt always changes; only publish when an offer itself changed.
-          git diff --cached -U0 | grep -E '^[+-] ' | grep -vq '"fetchedAt"' || { echo 'No offer changes'; exit 0; }
-          git commit -m 'data: refresh AMEX offers and DiningCity restaurants' -m "$(cat refresh-summary.txt)"
+          git add "public/data/$SOURCE.json"
+          # fetchedAt always changes; only publish when a row itself changed.
+          git diff --cached -U0 | grep -E '^[+-] ' | grep -vq '"fetchedAt"' || { echo 'No changes'; exit 0; }
+          git commit -m "data: refresh $SOURCE" -m "$(cat refresh-summary.txt)"
           git pull --rebase origin main
           git push origin HEAD:main
       - name: Open PR for review (suspicious drop)
-        if: env.SAFE != 'true'
+        if: env.SUSPICIOUS == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: bot/refresh-amex-offers
-          add-paths: |
-            public/data/offers.json
-            public/data/diningcity.json
+          add-paths: public/data/offers.json
           commit-message: 'data: refresh AMEX offers (needs review)'
           title: '⚠️ data: AMEX 優惠數目大跌，需人手確認'
           body-path: pr-body.md

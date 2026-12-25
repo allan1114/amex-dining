@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
+import { hkToday } from './model';
 import { StarButton, type Starred } from './starred';
-import { endingSoon, filterOffers, hkToday, isNewOffer, parseOffers, OFFER_CATEGORIES, OFFER_CATEGORY_EN, type OfferCategory, type OfferSnapshot } from './offers';
+import { endingSoon, filterOffers, isNewOffer, parseOffers, OFFER_CATEGORIES, OFFER_CATEGORY_EN, type OfferCategory, type OfferSnapshot } from './offers';
 
 const copy = {
   zh: {
