@@ -1,6 +1,6 @@
 {
   "sourceUrl": "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html",
-  "fetchedAt": "2026-12-25T13:48:51.262207+00:00",
+  "fetchedAt": "2026-12-29T04:26:23.088299+00:00",
   "regions": [
     "HK"
   ],
@@ -6141,15 +6141,15 @@
     },
     {
       "id": "dc-2051670",
-      "name": "獅房菜 - 帝京酒店",
-      "nameEn": "Lion Rock - Royal Plaza Hotel",
+      "name": "帝京軒「獅房菜」 - 帝京酒店",
+      "nameEn": "Lion Rock by Di King Heen - Royal Plaza Hotel",
       "address": "旺角太子道西193號帝京酒店3樓",
       "addressEn": "3/F, Royal Plaza Hotel, 193 Prince Edward Road West, Mong Kok",
       "district": "旺角",
       "cuisine": "中國菜",
       "website": "https://partner.diningcity.asia/profile?program=amexdining2027&restaurant_id=2051670&lang=zh-HK",
       "phone": "26226167",
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E7%8D%85%E6%88%BF%E8%8F%9C%20-%20%E5%B8%9D%E4%BA%AC%E9%85%92%E5%BA%97%20%E6%97%BA%E8%A7%92%E5%A4%AA%E5%AD%90%E9%81%93%E8%A5%BF193%E8%99%9F%E5%B8%9D%E4%BA%AC%E9%85%92%E5%BA%973%E6%A8%93",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B8%9D%E4%BA%AC%E8%BB%92%E3%80%8C%E7%8D%85%E6%88%BF%E8%8F%9C%E3%80%8D%20-%20%E5%B8%9D%E4%BA%AC%E9%85%92%E5%BA%97%20%E6%97%BA%E8%A7%92%E5%A4%AA%E5%AD%90%E9%81%93%E8%A5%BF193%E8%99%9F%E5%B8%9D%E4%BA%AC%E9%85%92%E5%BA%973%E6%A8%93",
       "region": "HK",
       "year": 2027,
       "promotions": [
@@ -6762,29 +6762,6 @@
       "coordinates": {
         "lat": 22.2988123,
         "lng": 114.1721746,
-        "source": "https://partner.diningcity.asia/",
-        "precision": "diningcity"
-      }
-    },
-    {
-      "id": "dc-205192025",
-      "name": "BKK",
-      "nameEn": "BKK",
-      "address": "中環鴨巴甸街35號PMQ元創方A座Staunton地下SG09-SG14號舖",
-      "addressEn": "Shop SG09-SG14, G/F, Block A Staunton, PMQ, 35 Aberdeen Street, Central",
-      "district": "中環",
-      "cuisine": "東南亞菜",
-      "website": "https://partner.diningcity.asia/profile?program=amexplatsaving2027&restaurant_id=205192025&lang=zh-HK",
-      "phone": "23300306",
-      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=BKK%20%E4%B8%AD%E7%92%B0%E9%B4%A8%E5%B7%B4%E7%94%B8%E8%A1%9735%E8%99%9FPMQ%E5%85%83%E5%89%B5%E6%96%B9A%E5%BA%A7Staunton%E5%9C%B0%E4%B8%8BSG09-SG14%E8%99%9F%E8%88%96",
-      "region": "HK",
-      "year": 2027,
-      "promotions": [
-        "gourmet-club"
-      ],
-      "coordinates": {
-        "lat": 22.2834497,
-        "lng": 114.1517343,
         "source": "https://partner.diningcity.asia/",
         "precision": "diningcity"
       }
