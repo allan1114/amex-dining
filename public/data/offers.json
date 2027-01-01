@@ -3,7 +3,7 @@
     "https://www.americanexpress.com/zh-hk/benefits/offers/all-eligible-american-express-cards/",
     "https://www.americanexpress.com/zh-hk/benefits/offers/dining/hk-dining-offers/index.html"
   ],
-  "fetchedAt": "2026-12-23T02:54:37.089808+00:00",
+  "fetchedAt": "2027-01-01T03:13:22.913321+00:00",
   "offers": [
     {
       "id": "dining-harbour-plaza-eight-degrees-cafe",
@@ -560,8 +560,8 @@
       "title": "Agoda",
       "summary": "93折優惠。",
       "url": "https://www.americanexpress.com/hk/ch/benefits/shopping/offers/travel/agoda.html",
-      "validFrom": "2026-01-01",
-      "validTo": "2026-12-31"
+      "validFrom": "2027-01-01",
+      "validTo": "2027-12-31"
     },
     {
       "id": "travel-royal-pacific-hotel-hong-kong",
@@ -795,15 +795,6 @@
       "summary": "身體檢查計劃享額外95折優惠。",
       "url": "https://www.americanexpress.com/zh-hk/benefits/offers/well-being/health-esdlife/",
       "validFrom": "2026-05-08",
-      "validTo": "2026-12-31"
-    },
-    {
-      "id": "partner-diningcity-asia-home-region_id-28-lang-zh-HK-program-amexdining2026",
-      "category": "飲食",
-      "title": "豪華酒店禮遇",
-      "summary": "餐饗優惠條款及細則: 優惠期： 2026年7月1日 至 2026年12月31日 適用的美國運通卡： 美國運通卡（持有由美國運通或第三方機構簽發印有美國運通公司名稱、品牌或商標的美國運通基本卡或附屬卡會員，除特別註明外） 飲品優惠條款及細則: 全年盡享餐飲美食高達85折優惠",
-      "url": "https://partner.diningcity.asia/#/home?region_id=28&lang=zh-HK&program=amexdining2026",
-      "validFrom": "2026-07-01",
       "validTo": "2026-12-31"
     }
   ]
