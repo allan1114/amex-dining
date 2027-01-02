@@ -41,6 +41,13 @@ class ImportTests(unittest.TestCase):
         row = self.row(); hidden = copy.deepcopy(row); hidden['id'] = 'hidden'; hidden['showMerchant'] = False
         self.assertEqual(len(mod.normalize([row, hidden], {}, self.HK_REGION)), 1)
 
+    def test_group_is_replaced_by_its_visible_branches(self):
+        branches = [self.row(id='b1'), self.row(id='b2'), self.row(id='b3', showMerchant=False)]
+        group = self.row(id='g', address=None, city=None, isMerchantGroup=True, merchants=branches)
+        hidden = self.row(id='h', isMerchantGroup=True, showMerchant=False, merchants=[self.row(id='b4')])
+        rows = mod.normalize([self.row(), group, hidden], {}, self.HK_REGION)
+        self.assertEqual([r['id'] for r in rows], ['test-venue', 'b1', 'b2'])
+
     def test_duplicate_fails(self):
         with self.assertRaises(ValueError):
             mod.normalize([self.row(), self.row()], {}, self.HK_REGION)

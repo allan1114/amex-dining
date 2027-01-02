@@ -55,11 +55,18 @@ def fetch_region(region):
             return []
         raise
 
+def flatten_groups(raw):
+    """Chains come as a group row (no address) with the branches in `merchants`, which are not
+    repeated at the top level. Swap each group for its branches; a hidden group hides them."""
+    for row in raw:
+        if not row.get('isMerchantGroup'): yield row
+        elif row.get('showMerchant'): yield from row.get('merchants') or []
+
 def normalize(raw, overrides, region):
     result = []
     bbox = REGION_BBOX[region]
-    for row in raw:
-        if not row.get('showMerchant', False) or row.get('isMerchantGroup'):
+    for row in flatten_groups(raw):
+        if not row.get('showMerchant', False):
             continue
         business = row.get('businessData') or {}
         url = row.get('googleMapsUrl') or ''
