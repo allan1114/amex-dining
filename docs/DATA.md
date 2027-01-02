@@ -7,6 +7,7 @@ MVP 1 為香港版，並非環球完整名單。餐廳參與資格完全以 AMEX
 - 該頁面前端實際呼叫的公開資料 API：https://dining-offers-prod.amex.r53.tuimedia.com/api/country/HK/merchants?origin=hk
 - 快照時間：`public/data/restaurants.json` 的 `fetchedAt`（UTC）。不是餐廳自行更新時間。
 - 匯入保留 `showMerchant` 餐廳、官方 UUID、中英文名稱地址、地區、菜式、官網／訂位連結、電話及酒店付款提醒旗標。
+- 連鎖集團（`isMerchantGroup`）本身沒有地址，匯入時展開為 `merchants` 內的各間分店；集團被隱藏時分店亦不匯入。
 - 沒有複製 AMEX 標誌、餐廳照片或 API 憑證欄位。原始資料的中文空值回退至英文。
 
 ## 座標與精確度
